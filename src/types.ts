@@ -5,7 +5,7 @@
 // ============================================================================
 
 import type { inferRouterInputs, inferRouterOutputs } from "@trpc/server";
-import type { AppRouter } from "@aibl-author/api";
+import type { AppRouter } from "./app-router";
 
 export type RouterInputs = inferRouterInputs<AppRouter>;
 export type RouterOutputs = inferRouterOutputs<AppRouter>;
@@ -87,6 +87,10 @@ export type AgentListEligibleSubAgentsInput = RouterInputs["agent"]["listEligibl
 export type AgentListEligibleSubAgentsOutput = RouterOutputs["agent"]["listEligibleSubAgents"];
 export type AgentListEligibleSubAgentsItem = ExtractItem<AgentListEligibleSubAgentsOutput>;
 
+export type AgentGenerateRevisionNotesInput = RouterInputs["agent"]["generateRevisionNotes"];
+export type AgentGenerateRevisionNotesOutput = RouterOutputs["agent"]["generateRevisionNotes"];
+export type AgentGenerateRevisionNotesItem = ExtractItem<AgentGenerateRevisionNotesOutput>;
+
 // ----------------------------------------------------------------------------
 // 📦 Router: agent.install
 // ----------------------------------------------------------------------------
@@ -109,6 +113,10 @@ export type ChatChatStreamInput = RouterInputs["chat"]["chatStream"];
 export type ChatChatStreamOutput = RouterOutputs["chat"]["chatStream"];
 export type ChatChatStreamItem = ExtractItem<ChatChatStreamOutput>;
 
+export type ChatPublicReaderChatStreamInput = RouterInputs["chat"]["publicReaderChatStream"];
+export type ChatPublicReaderChatStreamOutput = RouterOutputs["chat"]["publicReaderChatStream"];
+export type ChatPublicReaderChatStreamItem = ExtractItem<ChatPublicReaderChatStreamOutput>;
+
 export type ChatGetChatSessionsInput = RouterInputs["chat"]["getChatSessions"];
 export type ChatGetChatSessionsOutput = RouterOutputs["chat"]["getChatSessions"];
 export type ChatGetChatSessionsItem = ExtractItem<ChatGetChatSessionsOutput>;
@@ -116,6 +124,10 @@ export type ChatGetChatSessionsItem = ExtractItem<ChatGetChatSessionsOutput>;
 export type ChatGetChatMessagesInput = RouterInputs["chat"]["getChatMessages"];
 export type ChatGetChatMessagesOutput = RouterOutputs["chat"]["getChatMessages"];
 export type ChatGetChatMessagesItem = ExtractItem<ChatGetChatMessagesOutput>;
+
+export type ChatGetAnonymousReaderMessagesInput = RouterInputs["chat"]["getAnonymousReaderMessages"];
+export type ChatGetAnonymousReaderMessagesOutput = RouterOutputs["chat"]["getAnonymousReaderMessages"];
+export type ChatGetAnonymousReaderMessagesItem = ExtractItem<ChatGetAnonymousReaderMessagesOutput>;
 
 export type ChatDeleteChatSessionInput = RouterInputs["chat"]["deleteChatSession"];
 export type ChatDeleteChatSessionOutput = RouterOutputs["chat"]["deleteChatSession"];
@@ -151,6 +163,10 @@ export type SiteCreateSiteInput = RouterInputs["site"]["createSite"];
 export type SiteCreateSiteOutput = RouterOutputs["site"]["createSite"];
 export type SiteCreateSiteItem = ExtractItem<SiteCreateSiteOutput>;
 
+export type SiteTransferOwnershipInput = RouterInputs["site"]["transferOwnership"];
+export type SiteTransferOwnershipOutput = RouterOutputs["site"]["transferOwnership"];
+export type SiteTransferOwnershipItem = ExtractItem<SiteTransferOwnershipOutput>;
+
 export type SiteCreateTierInput = RouterInputs["site"]["createTier"];
 export type SiteCreateTierOutput = RouterOutputs["site"]["createTier"];
 export type SiteCreateTierItem = ExtractItem<SiteCreateTierOutput>;
@@ -174,6 +190,14 @@ export type SiteGetReaderDataItem = ExtractItem<SiteGetReaderDataOutput>;
 export type SiteInviteMemberInput = RouterInputs["site"]["inviteMember"];
 export type SiteInviteMemberOutput = RouterOutputs["site"]["inviteMember"];
 export type SiteInviteMemberItem = ExtractItem<SiteInviteMemberOutput>;
+
+export type SiteRevokeInvitationInput = RouterInputs["site"]["revokeInvitation"];
+export type SiteRevokeInvitationOutput = RouterOutputs["site"]["revokeInvitation"];
+export type SiteRevokeInvitationItem = ExtractItem<SiteRevokeInvitationOutput>;
+
+export type SiteResendInvitationInput = RouterInputs["site"]["resendInvitation"];
+export type SiteResendInvitationOutput = RouterOutputs["site"]["resendInvitation"];
+export type SiteResendInvitationItem = ExtractItem<SiteResendInvitationOutput>;
 
 export type SiteListByOrganizationInput = RouterInputs["site"]["listByOrganization"];
 export type SiteListByOrganizationOutput = RouterOutputs["site"]["listByOrganization"];
@@ -231,9 +255,25 @@ export type SiteDeleteSiteInput = RouterInputs["site"]["deleteSite"];
 export type SiteDeleteSiteOutput = RouterOutputs["site"]["deleteSite"];
 export type SiteDeleteSiteItem = ExtractItem<SiteDeleteSiteOutput>;
 
+export type SiteDeleteInheritedOverrideInput = RouterInputs["site"]["deleteInheritedOverride"];
+export type SiteDeleteInheritedOverrideOutput = RouterOutputs["site"]["deleteInheritedOverride"];
+export type SiteDeleteInheritedOverrideItem = ExtractItem<SiteDeleteInheritedOverrideOutput>;
+
 export type SiteListAccessibleInput = RouterInputs["site"]["listAccessible"];
 export type SiteListAccessibleOutput = RouterOutputs["site"]["listAccessible"];
 export type SiteListAccessibleItem = ExtractItem<SiteListAccessibleOutput>;
+
+export type SiteListInheritedAccessInput = RouterInputs["site"]["listInheritedAccess"];
+export type SiteListInheritedAccessOutput = RouterOutputs["site"]["listInheritedAccess"];
+export type SiteListInheritedAccessItem = ExtractItem<SiteListInheritedAccessOutput>;
+
+export type SiteListReaderByOrganizationInput = RouterInputs["site"]["listReaderByOrganization"];
+export type SiteListReaderByOrganizationOutput = RouterOutputs["site"]["listReaderByOrganization"];
+export type SiteListReaderByOrganizationItem = ExtractItem<SiteListReaderByOrganizationOutput>;
+
+export type SitePreviewAccessModeChangeInput = RouterInputs["site"]["previewAccessModeChange"];
+export type SitePreviewAccessModeChangeOutput = RouterOutputs["site"]["previewAccessModeChange"];
+export type SitePreviewAccessModeChangeItem = ExtractItem<SitePreviewAccessModeChangeOutput>;
 
 export type SiteInviteAgentInput = RouterInputs["site"]["inviteAgent"];
 export type SiteInviteAgentOutput = RouterOutputs["site"]["inviteAgent"];
@@ -255,6 +295,10 @@ export type SiteGetReaderAuthorInput = RouterInputs["site"]["getReaderAuthor"];
 export type SiteGetReaderAuthorOutput = RouterOutputs["site"]["getReaderAuthor"];
 export type SiteGetReaderAuthorItem = ExtractItem<SiteGetReaderAuthorOutput>;
 
+export type SiteUpsertInheritedOverrideInput = RouterInputs["site"]["upsertInheritedOverride"];
+export type SiteUpsertInheritedOverrideOutput = RouterOutputs["site"]["upsertInheritedOverride"];
+export type SiteUpsertInheritedOverrideItem = ExtractItem<SiteUpsertInheritedOverrideOutput>;
+
 // ----------------------------------------------------------------------------
 // 📦 Router: system
 // ----------------------------------------------------------------------------
@@ -270,6 +314,30 @@ export type SystemActivateOnlineInput = RouterInputs["system"]["activateOnline"]
 export type SystemActivateOnlineOutput = RouterOutputs["system"]["activateOnline"];
 export type SystemActivateOnlineItem = ExtractItem<SystemActivateOnlineOutput>;
 
+export type SystemGetPlatformSettingsInput = RouterInputs["system"]["getPlatformSettings"];
+export type SystemGetPlatformSettingsOutput = RouterOutputs["system"]["getPlatformSettings"];
+export type SystemGetPlatformSettingsItem = ExtractItem<SystemGetPlatformSettingsOutput>;
+
+export type SystemUpdatePlatformSettingsInput = RouterInputs["system"]["updatePlatformSettings"];
+export type SystemUpdatePlatformSettingsOutput = RouterOutputs["system"]["updatePlatformSettings"];
+export type SystemUpdatePlatformSettingsItem = ExtractItem<SystemUpdatePlatformSettingsOutput>;
+
+export type SystemBackfillStarterCoresInput = RouterInputs["system"]["backfillStarterCores"];
+export type SystemBackfillStarterCoresOutput = RouterOutputs["system"]["backfillStarterCores"];
+export type SystemBackfillStarterCoresItem = ExtractItem<SystemBackfillStarterCoresOutput>;
+
+export type SystemActivatePersonalPlatformWorkspaceInput = RouterInputs["system"]["activatePersonalPlatformWorkspace"];
+export type SystemActivatePersonalPlatformWorkspaceOutput = RouterOutputs["system"]["activatePersonalPlatformWorkspace"];
+export type SystemActivatePersonalPlatformWorkspaceItem = ExtractItem<SystemActivatePersonalPlatformWorkspaceOutput>;
+
+export type SystemGetPublicAnalyticsConfigInput = RouterInputs["system"]["getPublicAnalyticsConfig"];
+export type SystemGetPublicAnalyticsConfigOutput = RouterOutputs["system"]["getPublicAnalyticsConfig"];
+export type SystemGetPublicAnalyticsConfigItem = ExtractItem<SystemGetPublicAnalyticsConfigOutput>;
+
+export type SystemResolveReaderAnalyticsInput = RouterInputs["system"]["resolveReaderAnalytics"];
+export type SystemResolveReaderAnalyticsOutput = RouterOutputs["system"]["resolveReaderAnalytics"];
+export type SystemResolveReaderAnalyticsItem = ExtractItem<SystemResolveReaderAnalyticsOutput>;
+
 // ----------------------------------------------------------------------------
 // 📦 Router: organizations
 // ----------------------------------------------------------------------------
@@ -284,6 +352,14 @@ export type OrganizationsGetOrganizationBySlugOrIdItem = ExtractItem<Organizatio
 export type OrganizationsListMembersInput = RouterInputs["organizations"]["listMembers"];
 export type OrganizationsListMembersOutput = RouterOutputs["organizations"]["listMembers"];
 export type OrganizationsListMembersItem = ExtractItem<OrganizationsListMembersOutput>;
+
+export type OrganizationsListOutsideCollaboratorsInput = RouterInputs["organizations"]["listOutsideCollaborators"];
+export type OrganizationsListOutsideCollaboratorsOutput = RouterOutputs["organizations"]["listOutsideCollaborators"];
+export type OrganizationsListOutsideCollaboratorsItem = ExtractItem<OrganizationsListOutsideCollaboratorsOutput>;
+
+export type OrganizationsListOutsideCollaboratorInvitationsInput = RouterInputs["organizations"]["listOutsideCollaboratorInvitations"];
+export type OrganizationsListOutsideCollaboratorInvitationsOutput = RouterOutputs["organizations"]["listOutsideCollaboratorInvitations"];
+export type OrganizationsListOutsideCollaboratorInvitationsItem = ExtractItem<OrganizationsListOutsideCollaboratorInvitationsOutput>;
 
 export type OrganizationsUpdateMemberRoleInput = RouterInputs["organizations"]["updateMemberRole"];
 export type OrganizationsUpdateMemberRoleOutput = RouterOutputs["organizations"]["updateMemberRole"];
@@ -333,6 +409,18 @@ export type OrganizationsUpdateMetadataInput = RouterInputs["organizations"]["up
 export type OrganizationsUpdateMetadataOutput = RouterOutputs["organizations"]["updateMetadata"];
 export type OrganizationsUpdateMetadataItem = ExtractItem<OrganizationsUpdateMetadataOutput>;
 
+export type OrganizationsPreviewVisibilityChangeInput = RouterInputs["organizations"]["previewVisibilityChange"];
+export type OrganizationsPreviewVisibilityChangeOutput = RouterOutputs["organizations"]["previewVisibilityChange"];
+export type OrganizationsPreviewVisibilityChangeItem = ExtractItem<OrganizationsPreviewVisibilityChangeOutput>;
+
+export type OrganizationsTransferOwnershipInput = RouterInputs["organizations"]["transferOwnership"];
+export type OrganizationsTransferOwnershipOutput = RouterOutputs["organizations"]["transferOwnership"];
+export type OrganizationsTransferOwnershipItem = ExtractItem<OrganizationsTransferOwnershipOutput>;
+
+export type OrganizationsConvertPersonalWorkspaceInput = RouterInputs["organizations"]["convertPersonalWorkspace"];
+export type OrganizationsConvertPersonalWorkspaceOutput = RouterOutputs["organizations"]["convertPersonalWorkspace"];
+export type OrganizationsConvertPersonalWorkspaceItem = ExtractItem<OrganizationsConvertPersonalWorkspaceOutput>;
+
 export type OrganizationsDeleteInput = RouterInputs["organizations"]["delete"];
 export type OrganizationsDeleteOutput = RouterOutputs["organizations"]["delete"];
 export type OrganizationsDeleteItem = ExtractItem<OrganizationsDeleteOutput>;
@@ -345,6 +433,14 @@ export type OrganizationsGetReaderOrganizationInput = RouterInputs["organization
 export type OrganizationsGetReaderOrganizationOutput = RouterOutputs["organizations"]["getReaderOrganization"];
 export type OrganizationsGetReaderOrganizationItem = ExtractItem<OrganizationsGetReaderOrganizationOutput>;
 
+export type OrganizationsGetRevisionNotesPreferenceInput = RouterInputs["organizations"]["getRevisionNotesPreference"];
+export type OrganizationsGetRevisionNotesPreferenceOutput = RouterOutputs["organizations"]["getRevisionNotesPreference"];
+export type OrganizationsGetRevisionNotesPreferenceItem = ExtractItem<OrganizationsGetRevisionNotesPreferenceOutput>;
+
+export type OrganizationsUpdateRevisionNotesPreferenceInput = RouterInputs["organizations"]["updateRevisionNotesPreference"];
+export type OrganizationsUpdateRevisionNotesPreferenceOutput = RouterOutputs["organizations"]["updateRevisionNotesPreference"];
+export type OrganizationsUpdateRevisionNotesPreferenceItem = ExtractItem<OrganizationsUpdateRevisionNotesPreferenceOutput>;
+
 // ----------------------------------------------------------------------------
 // 📦 Router: organizations.llmConfig
 // ----------------------------------------------------------------------------
@@ -355,6 +451,10 @@ export type OrganizationsLlmConfigCreateItem = ExtractItem<OrganizationsLlmConfi
 export type OrganizationsLlmConfigUpdateInput = RouterInputs["organizations"]["llmConfig"]["update"];
 export type OrganizationsLlmConfigUpdateOutput = RouterOutputs["organizations"]["llmConfig"]["update"];
 export type OrganizationsLlmConfigUpdateItem = ExtractItem<OrganizationsLlmConfigUpdateOutput>;
+
+export type OrganizationsLlmConfigGetInput = RouterInputs["organizations"]["llmConfig"]["get"];
+export type OrganizationsLlmConfigGetOutput = RouterOutputs["organizations"]["llmConfig"]["get"];
+export type OrganizationsLlmConfigGetItem = ExtractItem<OrganizationsLlmConfigGetOutput>;
 
 export type OrganizationsLlmConfigListInput = RouterInputs["organizations"]["llmConfig"]["list"];
 export type OrganizationsLlmConfigListOutput = RouterOutputs["organizations"]["llmConfig"]["list"];
@@ -376,12 +476,48 @@ export type OrganizationsLlmConfigListInstallationsInput = RouterInputs["organiz
 export type OrganizationsLlmConfigListInstallationsOutput = RouterOutputs["organizations"]["llmConfig"]["listInstallations"];
 export type OrganizationsLlmConfigListInstallationsItem = ExtractItem<OrganizationsLlmConfigListInstallationsOutput>;
 
+export type OrganizationsLlmConfigUpdateInstallationBudgetInput = RouterInputs["organizations"]["llmConfig"]["updateInstallationBudget"];
+export type OrganizationsLlmConfigUpdateInstallationBudgetOutput = RouterOutputs["organizations"]["llmConfig"]["updateInstallationBudget"];
+export type OrganizationsLlmConfigUpdateInstallationBudgetItem = ExtractItem<OrganizationsLlmConfigUpdateInstallationBudgetOutput>;
+
+export type OrganizationsLlmConfigUpdateInstallationWorkspaceAccessInput = RouterInputs["organizations"]["llmConfig"]["updateInstallationWorkspaceAccess"];
+export type OrganizationsLlmConfigUpdateInstallationWorkspaceAccessOutput = RouterOutputs["organizations"]["llmConfig"]["updateInstallationWorkspaceAccess"];
+export type OrganizationsLlmConfigUpdateInstallationWorkspaceAccessItem = ExtractItem<OrganizationsLlmConfigUpdateInstallationWorkspaceAccessOutput>;
+
+export type OrganizationsLlmConfigGetInstallationGovernanceInput = RouterInputs["organizations"]["llmConfig"]["getInstallationGovernance"];
+export type OrganizationsLlmConfigGetInstallationGovernanceOutput = RouterOutputs["organizations"]["llmConfig"]["getInstallationGovernance"];
+export type OrganizationsLlmConfigGetInstallationGovernanceItem = ExtractItem<OrganizationsLlmConfigGetInstallationGovernanceOutput>;
+
+export type OrganizationsLlmConfigListInstallationMemberPoliciesInput = RouterInputs["organizations"]["llmConfig"]["listInstallationMemberPolicies"];
+export type OrganizationsLlmConfigListInstallationMemberPoliciesOutput = RouterOutputs["organizations"]["llmConfig"]["listInstallationMemberPolicies"];
+export type OrganizationsLlmConfigListInstallationMemberPoliciesItem = ExtractItem<OrganizationsLlmConfigListInstallationMemberPoliciesOutput>;
+
+export type OrganizationsLlmConfigSearchInstallationPolicyTargetsInput = RouterInputs["organizations"]["llmConfig"]["searchInstallationPolicyTargets"];
+export type OrganizationsLlmConfigSearchInstallationPolicyTargetsOutput = RouterOutputs["organizations"]["llmConfig"]["searchInstallationPolicyTargets"];
+export type OrganizationsLlmConfigSearchInstallationPolicyTargetsItem = ExtractItem<OrganizationsLlmConfigSearchInstallationPolicyTargetsOutput>;
+
+export type OrganizationsLlmConfigUpsertInstallationMemberPolicyInput = RouterInputs["organizations"]["llmConfig"]["upsertInstallationMemberPolicy"];
+export type OrganizationsLlmConfigUpsertInstallationMemberPolicyOutput = RouterOutputs["organizations"]["llmConfig"]["upsertInstallationMemberPolicy"];
+export type OrganizationsLlmConfigUpsertInstallationMemberPolicyItem = ExtractItem<OrganizationsLlmConfigUpsertInstallationMemberPolicyOutput>;
+
+export type OrganizationsLlmConfigDeleteInstallationMemberPolicyInput = RouterInputs["organizations"]["llmConfig"]["deleteInstallationMemberPolicy"];
+export type OrganizationsLlmConfigDeleteInstallationMemberPolicyOutput = RouterOutputs["organizations"]["llmConfig"]["deleteInstallationMemberPolicy"];
+export type OrganizationsLlmConfigDeleteInstallationMemberPolicyItem = ExtractItem<OrganizationsLlmConfigDeleteInstallationMemberPolicyOutput>;
+
+export type OrganizationsLlmConfigListAccessibleInput = RouterInputs["organizations"]["llmConfig"]["listAccessible"];
+export type OrganizationsLlmConfigListAccessibleOutput = RouterOutputs["organizations"]["llmConfig"]["listAccessible"];
+export type OrganizationsLlmConfigListAccessibleItem = ExtractItem<OrganizationsLlmConfigListAccessibleOutput>;
+
 // ----------------------------------------------------------------------------
 // 📦 Router: organizations.vectorStoreConfig
 // ----------------------------------------------------------------------------
 export type OrganizationsVectorStoreConfigCreateInput = RouterInputs["organizations"]["vectorStoreConfig"]["create"];
 export type OrganizationsVectorStoreConfigCreateOutput = RouterOutputs["organizations"]["vectorStoreConfig"]["create"];
 export type OrganizationsVectorStoreConfigCreateItem = ExtractItem<OrganizationsVectorStoreConfigCreateOutput>;
+
+export type OrganizationsVectorStoreConfigGetInput = RouterInputs["organizations"]["vectorStoreConfig"]["get"];
+export type OrganizationsVectorStoreConfigGetOutput = RouterOutputs["organizations"]["vectorStoreConfig"]["get"];
+export type OrganizationsVectorStoreConfigGetItem = ExtractItem<OrganizationsVectorStoreConfigGetOutput>;
 
 export type OrganizationsVectorStoreConfigUpdateInput = RouterInputs["organizations"]["vectorStoreConfig"]["update"];
 export type OrganizationsVectorStoreConfigUpdateOutput = RouterOutputs["organizations"]["vectorStoreConfig"]["update"];
@@ -413,6 +549,10 @@ export type OrganizationsVectorStoreConfigListInstallationsItem = ExtractItem<Or
 export type OrganizationsDoclingServerConfigCreateInput = RouterInputs["organizations"]["doclingServerConfig"]["create"];
 export type OrganizationsDoclingServerConfigCreateOutput = RouterOutputs["organizations"]["doclingServerConfig"]["create"];
 export type OrganizationsDoclingServerConfigCreateItem = ExtractItem<OrganizationsDoclingServerConfigCreateOutput>;
+
+export type OrganizationsDoclingServerConfigGetInput = RouterInputs["organizations"]["doclingServerConfig"]["get"];
+export type OrganizationsDoclingServerConfigGetOutput = RouterOutputs["organizations"]["doclingServerConfig"]["get"];
+export type OrganizationsDoclingServerConfigGetItem = ExtractItem<OrganizationsDoclingServerConfigGetOutput>;
 
 export type OrganizationsDoclingServerConfigUpdateInput = RouterInputs["organizations"]["doclingServerConfig"]["update"];
 export type OrganizationsDoclingServerConfigUpdateOutput = RouterOutputs["organizations"]["doclingServerConfig"]["update"];
@@ -461,6 +601,10 @@ export type IamGetUserSecurityStatusInput = RouterInputs["iam"]["getUserSecurity
 export type IamGetUserSecurityStatusOutput = RouterOutputs["iam"]["getUserSecurityStatus"];
 export type IamGetUserSecurityStatusItem = ExtractItem<IamGetUserSecurityStatusOutput>;
 
+export type IamSetPasswordInput = RouterInputs["iam"]["setPassword"];
+export type IamSetPasswordOutput = RouterOutputs["iam"]["setPassword"];
+export type IamSetPasswordItem = ExtractItem<IamSetPasswordOutput>;
+
 export type IamDeletePasskeyCredentialInput = RouterInputs["iam"]["deletePasskeyCredential"];
 export type IamDeletePasskeyCredentialOutput = RouterOutputs["iam"]["deletePasskeyCredential"];
 export type IamDeletePasskeyCredentialItem = ExtractItem<IamDeletePasskeyCredentialOutput>;
@@ -477,6 +621,38 @@ export type IamRevokeApiKeyInput = RouterInputs["iam"]["revokeApiKey"];
 export type IamRevokeApiKeyOutput = RouterOutputs["iam"]["revokeApiKey"];
 export type IamRevokeApiKeyItem = ExtractItem<IamRevokeApiKeyOutput>;
 
+export type IamListConnectedSSOIdentitiesInput = RouterInputs["iam"]["listConnectedSSOIdentities"];
+export type IamListConnectedSSOIdentitiesOutput = RouterOutputs["iam"]["listConnectedSSOIdentities"];
+export type IamListConnectedSSOIdentitiesItem = ExtractItem<IamListConnectedSSOIdentitiesOutput>;
+
+export type IamListAvailableSSOEnterprisesInput = RouterInputs["iam"]["listAvailableSSOEnterprises"];
+export type IamListAvailableSSOEnterprisesOutput = RouterOutputs["iam"]["listAvailableSSOEnterprises"];
+export type IamListAvailableSSOEnterprisesItem = ExtractItem<IamListAvailableSSOEnterprisesOutput>;
+
+export type IamGetSSOLinkUrlInput = RouterInputs["iam"]["getSSOLinkUrl"];
+export type IamGetSSOLinkUrlOutput = RouterOutputs["iam"]["getSSOLinkUrl"];
+export type IamGetSSOLinkUrlItem = ExtractItem<IamGetSSOLinkUrlOutput>;
+
+export type IamUnlinkSSOIdentityInput = RouterInputs["iam"]["unlinkSSOIdentity"];
+export type IamUnlinkSSOIdentityOutput = RouterOutputs["iam"]["unlinkSSOIdentity"];
+export type IamUnlinkSSOIdentityItem = ExtractItem<IamUnlinkSSOIdentityOutput>;
+
+export type IamLookupSSOByDomainInput = RouterInputs["iam"]["lookupSSOByDomain"];
+export type IamLookupSSOByDomainOutput = RouterOutputs["iam"]["lookupSSOByDomain"];
+export type IamLookupSSOByDomainItem = ExtractItem<IamLookupSSOByDomainOutput>;
+
+export type IamGetPersonalAccountClaimStatusInput = RouterInputs["iam"]["getPersonalAccountClaimStatus"];
+export type IamGetPersonalAccountClaimStatusOutput = RouterOutputs["iam"]["getPersonalAccountClaimStatus"];
+export type IamGetPersonalAccountClaimStatusItem = ExtractItem<IamGetPersonalAccountClaimStatusOutput>;
+
+export type IamRequestPersonalEmailVerificationInput = RouterInputs["iam"]["requestPersonalEmailVerification"];
+export type IamRequestPersonalEmailVerificationOutput = RouterOutputs["iam"]["requestPersonalEmailVerification"];
+export type IamRequestPersonalEmailVerificationItem = ExtractItem<IamRequestPersonalEmailVerificationOutput>;
+
+export type IamVerifyAndClaimPersonalEmailInput = RouterInputs["iam"]["verifyAndClaimPersonalEmail"];
+export type IamVerifyAndClaimPersonalEmailOutput = RouterOutputs["iam"]["verifyAndClaimPersonalEmail"];
+export type IamVerifyAndClaimPersonalEmailItem = ExtractItem<IamVerifyAndClaimPersonalEmailOutput>;
+
 // ----------------------------------------------------------------------------
 // 📦 Router: workflow
 // ----------------------------------------------------------------------------
@@ -488,9 +664,25 @@ export type WorkflowCreateDefinitionInput = RouterInputs["workflow"]["createDefi
 export type WorkflowCreateDefinitionOutput = RouterOutputs["workflow"]["createDefinition"];
 export type WorkflowCreateDefinitionItem = ExtractItem<WorkflowCreateDefinitionOutput>;
 
+export type WorkflowCloneDefinitionInput = RouterInputs["workflow"]["cloneDefinition"];
+export type WorkflowCloneDefinitionOutput = RouterOutputs["workflow"]["cloneDefinition"];
+export type WorkflowCloneDefinitionItem = ExtractItem<WorkflowCloneDefinitionOutput>;
+
+export type WorkflowDeleteDefinitionInput = RouterInputs["workflow"]["deleteDefinition"];
+export type WorkflowDeleteDefinitionOutput = RouterOutputs["workflow"]["deleteDefinition"];
+export type WorkflowDeleteDefinitionItem = ExtractItem<WorkflowDeleteDefinitionOutput>;
+
+export type WorkflowRestoreDefinitionInput = RouterInputs["workflow"]["restoreDefinition"];
+export type WorkflowRestoreDefinitionOutput = RouterOutputs["workflow"]["restoreDefinition"];
+export type WorkflowRestoreDefinitionItem = ExtractItem<WorkflowRestoreDefinitionOutput>;
+
 export type WorkflowListDefinitionsInput = RouterInputs["workflow"]["listDefinitions"];
 export type WorkflowListDefinitionsOutput = RouterOutputs["workflow"]["listDefinitions"];
 export type WorkflowListDefinitionsItem = ExtractItem<WorkflowListDefinitionsOutput>;
+
+export type WorkflowGetDefinitionInput = RouterInputs["workflow"]["getDefinition"];
+export type WorkflowGetDefinitionOutput = RouterOutputs["workflow"]["getDefinition"];
+export type WorkflowGetDefinitionItem = ExtractItem<WorkflowGetDefinitionOutput>;
 
 export type WorkflowCreateVersionInput = RouterInputs["workflow"]["createVersion"];
 export type WorkflowCreateVersionOutput = RouterOutputs["workflow"]["createVersion"];
@@ -499,6 +691,10 @@ export type WorkflowCreateVersionItem = ExtractItem<WorkflowCreateVersionOutput>
 export type WorkflowListVersionsInput = RouterInputs["workflow"]["listVersions"];
 export type WorkflowListVersionsOutput = RouterOutputs["workflow"]["listVersions"];
 export type WorkflowListVersionsItem = ExtractItem<WorkflowListVersionsOutput>;
+
+export type WorkflowListHistoryInput = RouterInputs["workflow"]["listHistory"];
+export type WorkflowListHistoryOutput = RouterOutputs["workflow"]["listHistory"];
+export type WorkflowListHistoryItem = ExtractItem<WorkflowListHistoryOutput>;
 
 export type WorkflowPublishVersionInput = RouterInputs["workflow"]["publishVersion"];
 export type WorkflowPublishVersionOutput = RouterOutputs["workflow"]["publishVersion"];
@@ -520,9 +716,37 @@ export type WorkflowSetSiteDefaultInput = RouterInputs["workflow"]["setSiteDefau
 export type WorkflowSetSiteDefaultOutput = RouterOutputs["workflow"]["setSiteDefault"];
 export type WorkflowSetSiteDefaultItem = ExtractItem<WorkflowSetSiteDefaultOutput>;
 
-export type WorkflowSetTierDefaultInput = RouterInputs["workflow"]["setTierDefault"];
-export type WorkflowSetTierDefaultOutput = RouterOutputs["workflow"]["setTierDefault"];
-export type WorkflowSetTierDefaultItem = ExtractItem<WorkflowSetTierDefaultOutput>;
+export type WorkflowSetEnterpriseDefaultInput = RouterInputs["workflow"]["setEnterpriseDefault"];
+export type WorkflowSetEnterpriseDefaultOutput = RouterOutputs["workflow"]["setEnterpriseDefault"];
+export type WorkflowSetEnterpriseDefaultItem = ExtractItem<WorkflowSetEnterpriseDefaultOutput>;
+
+export type WorkflowSetBillingAccountDefaultInput = RouterInputs["workflow"]["setBillingAccountDefault"];
+export type WorkflowSetBillingAccountDefaultOutput = RouterOutputs["workflow"]["setBillingAccountDefault"];
+export type WorkflowSetBillingAccountDefaultItem = ExtractItem<WorkflowSetBillingAccountDefaultOutput>;
+
+export type WorkflowListRoutingRulesInput = RouterInputs["workflow"]["listRoutingRules"];
+export type WorkflowListRoutingRulesOutput = RouterOutputs["workflow"]["listRoutingRules"];
+export type WorkflowListRoutingRulesItem = ExtractItem<WorkflowListRoutingRulesOutput>;
+
+export type WorkflowCreateRoutingRuleInput = RouterInputs["workflow"]["createRoutingRule"];
+export type WorkflowCreateRoutingRuleOutput = RouterOutputs["workflow"]["createRoutingRule"];
+export type WorkflowCreateRoutingRuleItem = ExtractItem<WorkflowCreateRoutingRuleOutput>;
+
+export type WorkflowUpdateRoutingRuleInput = RouterInputs["workflow"]["updateRoutingRule"];
+export type WorkflowUpdateRoutingRuleOutput = RouterOutputs["workflow"]["updateRoutingRule"];
+export type WorkflowUpdateRoutingRuleItem = ExtractItem<WorkflowUpdateRoutingRuleOutput>;
+
+export type WorkflowDeleteRoutingRuleInput = RouterInputs["workflow"]["deleteRoutingRule"];
+export type WorkflowDeleteRoutingRuleOutput = RouterOutputs["workflow"]["deleteRoutingRule"];
+export type WorkflowDeleteRoutingRuleItem = ExtractItem<WorkflowDeleteRoutingRuleOutput>;
+
+export type WorkflowReorderRoutingRulesInput = RouterInputs["workflow"]["reorderRoutingRules"];
+export type WorkflowReorderRoutingRulesOutput = RouterOutputs["workflow"]["reorderRoutingRules"];
+export type WorkflowReorderRoutingRulesItem = ExtractItem<WorkflowReorderRoutingRulesOutput>;
+
+export type WorkflowSimulateRouteInput = RouterInputs["workflow"]["simulateRoute"];
+export type WorkflowSimulateRouteOutput = RouterOutputs["workflow"]["simulateRoute"];
+export type WorkflowSimulateRouteItem = ExtractItem<WorkflowSimulateRouteOutput>;
 
 export type WorkflowSubmitForReviewInput = RouterInputs["workflow"]["submitForReview"];
 export type WorkflowSubmitForReviewOutput = RouterOutputs["workflow"]["submitForReview"];
@@ -539,6 +763,10 @@ export type WorkflowGetReviewRequestItem = ExtractItem<WorkflowGetReviewRequestO
 export type WorkflowAddReviewCommentInput = RouterInputs["workflow"]["addReviewComment"];
 export type WorkflowAddReviewCommentOutput = RouterOutputs["workflow"]["addReviewComment"];
 export type WorkflowAddReviewCommentItem = ExtractItem<WorkflowAddReviewCommentOutput>;
+
+export type WorkflowGenerateRevisionNotesInput = RouterInputs["workflow"]["generateRevisionNotes"];
+export type WorkflowGenerateRevisionNotesOutput = RouterOutputs["workflow"]["generateRevisionNotes"];
+export type WorkflowGenerateRevisionNotesItem = ExtractItem<WorkflowGenerateRevisionNotesOutput>;
 
 // ----------------------------------------------------------------------------
 // 📦 Router: post
@@ -591,6 +819,22 @@ export type PostGetAnalyticsInput = RouterInputs["post"]["getAnalytics"];
 export type PostGetAnalyticsOutput = RouterOutputs["post"]["getAnalytics"];
 export type PostGetAnalyticsItem = ExtractItem<PostGetAnalyticsOutput>;
 
+export type PostGetVectorizationStatusInput = RouterInputs["post"]["getVectorizationStatus"];
+export type PostGetVectorizationStatusOutput = RouterOutputs["post"]["getVectorizationStatus"];
+export type PostGetVectorizationStatusItem = ExtractItem<PostGetVectorizationStatusOutput>;
+
+export type PostRecordViewInput = RouterInputs["post"]["recordView"];
+export type PostRecordViewOutput = RouterOutputs["post"]["recordView"];
+export type PostRecordViewItem = ExtractItem<PostRecordViewOutput>;
+
+export type PostReindexInput = RouterInputs["post"]["reindex"];
+export type PostReindexOutput = RouterOutputs["post"]["reindex"];
+export type PostReindexItem = ExtractItem<PostReindexOutput>;
+
+export type PostGenerateRevisionNotesInput = RouterInputs["post"]["generateRevisionNotes"];
+export type PostGenerateRevisionNotesOutput = RouterOutputs["post"]["generateRevisionNotes"];
+export type PostGenerateRevisionNotesItem = ExtractItem<PostGenerateRevisionNotesOutput>;
+
 // ----------------------------------------------------------------------------
 // 📦 Router: taxonomy
 // ----------------------------------------------------------------------------
@@ -625,9 +869,17 @@ export type MediaUploadAssetInput = RouterInputs["media"]["uploadAsset"];
 export type MediaUploadAssetOutput = RouterOutputs["media"]["uploadAsset"];
 export type MediaUploadAssetItem = ExtractItem<MediaUploadAssetOutput>;
 
+export type MediaUploadDiscussionAttachmentInput = RouterInputs["media"]["uploadDiscussionAttachment"];
+export type MediaUploadDiscussionAttachmentOutput = RouterOutputs["media"]["uploadDiscussionAttachment"];
+export type MediaUploadDiscussionAttachmentItem = ExtractItem<MediaUploadDiscussionAttachmentOutput>;
+
 export type MediaListInput = RouterInputs["media"]["list"];
 export type MediaListOutput = RouterOutputs["media"]["list"];
 export type MediaListItem = ExtractItem<MediaListOutput>;
+
+export type MediaListFoldersInput = RouterInputs["media"]["listFolders"];
+export type MediaListFoldersOutput = RouterOutputs["media"]["listFolders"];
+export type MediaListFoldersItem = ExtractItem<MediaListFoldersOutput>;
 
 export type MediaDeleteInput = RouterInputs["media"]["delete"];
 export type MediaDeleteOutput = RouterOutputs["media"]["delete"];
@@ -640,6 +892,14 @@ export type MediaGetItem = ExtractItem<MediaGetOutput>;
 export type MediaRegenerateMetadataInput = RouterInputs["media"]["regenerateMetadata"];
 export type MediaRegenerateMetadataOutput = RouterOutputs["media"]["regenerateMetadata"];
 export type MediaRegenerateMetadataItem = ExtractItem<MediaRegenerateMetadataOutput>;
+
+export type MediaCancelProcessingInput = RouterInputs["media"]["cancelProcessing"];
+export type MediaCancelProcessingOutput = RouterOutputs["media"]["cancelProcessing"];
+export type MediaCancelProcessingItem = ExtractItem<MediaCancelProcessingOutput>;
+
+export type MediaWatchProcessingInput = RouterInputs["media"]["watchProcessing"];
+export type MediaWatchProcessingOutput = RouterOutputs["media"]["watchProcessing"];
+export type MediaWatchProcessingItem = ExtractItem<MediaWatchProcessingOutput>;
 
 // ----------------------------------------------------------------------------
 // 📦 Router: marketplace
@@ -668,6 +928,10 @@ export type MarketplaceInstallApplicationInput = RouterInputs["marketplace"]["in
 export type MarketplaceInstallApplicationOutput = RouterOutputs["marketplace"]["installApplication"];
 export type MarketplaceInstallApplicationItem = ExtractItem<MarketplaceInstallApplicationOutput>;
 
+export type MarketplaceUnlockPostInput = RouterInputs["marketplace"]["unlockPost"];
+export type MarketplaceUnlockPostOutput = RouterOutputs["marketplace"]["unlockPost"];
+export type MarketplaceUnlockPostItem = ExtractItem<MarketplaceUnlockPostOutput>;
+
 // ----------------------------------------------------------------------------
 // 📦 Router: search
 // ----------------------------------------------------------------------------
@@ -683,6 +947,10 @@ export type SearchGlobalInput = RouterInputs["search"]["global"];
 export type SearchGlobalOutput = RouterOutputs["search"]["global"];
 export type SearchGlobalItem = ExtractItem<SearchGlobalOutput>;
 
+export type SearchManageableInput = RouterInputs["search"]["manageable"];
+export type SearchManageableOutput = RouterOutputs["search"]["manageable"];
+export type SearchManageableItem = ExtractItem<SearchManageableOutput>;
+
 // ----------------------------------------------------------------------------
 // 📦 Router: analytics
 // ----------------------------------------------------------------------------
@@ -690,28 +958,36 @@ export type AnalyticsGetSiteOverviewInput = RouterInputs["analytics"]["getSiteOv
 export type AnalyticsGetSiteOverviewOutput = RouterOutputs["analytics"]["getSiteOverview"];
 export type AnalyticsGetSiteOverviewItem = ExtractItem<AnalyticsGetSiteOverviewOutput>;
 
+export type AnalyticsGetBillingAccountUsageInput = RouterInputs["analytics"]["getBillingAccountUsage"];
+export type AnalyticsGetBillingAccountUsageOutput = RouterOutputs["analytics"]["getBillingAccountUsage"];
+export type AnalyticsGetBillingAccountUsageItem = ExtractItem<AnalyticsGetBillingAccountUsageOutput>;
+
+export type AnalyticsGetOrganizationUsageInput = RouterInputs["analytics"]["getOrganizationUsage"];
+export type AnalyticsGetOrganizationUsageOutput = RouterOutputs["analytics"]["getOrganizationUsage"];
+export type AnalyticsGetOrganizationUsageItem = ExtractItem<AnalyticsGetOrganizationUsageOutput>;
+
+export type AnalyticsListBillingAccountUsageByResourceInput = RouterInputs["analytics"]["listBillingAccountUsageByResource"];
+export type AnalyticsListBillingAccountUsageByResourceOutput = RouterOutputs["analytics"]["listBillingAccountUsageByResource"];
+export type AnalyticsListBillingAccountUsageByResourceItem = ExtractItem<AnalyticsListBillingAccountUsageByResourceOutput>;
+
+export type AnalyticsListBillingAccountUsageByOrganizationInput = RouterInputs["analytics"]["listBillingAccountUsageByOrganization"];
+export type AnalyticsListBillingAccountUsageByOrganizationOutput = RouterOutputs["analytics"]["listBillingAccountUsageByOrganization"];
+export type AnalyticsListBillingAccountUsageByOrganizationItem = ExtractItem<AnalyticsListBillingAccountUsageByOrganizationOutput>;
+
+export type AnalyticsListBillingAccountUsageByTeamInput = RouterInputs["analytics"]["listBillingAccountUsageByTeam"];
+export type AnalyticsListBillingAccountUsageByTeamOutput = RouterOutputs["analytics"]["listBillingAccountUsageByTeam"];
+export type AnalyticsListBillingAccountUsageByTeamItem = ExtractItem<AnalyticsListBillingAccountUsageByTeamOutput>;
+
+export type AnalyticsListBillingAccountUsageByMemberInput = RouterInputs["analytics"]["listBillingAccountUsageByMember"];
+export type AnalyticsListBillingAccountUsageByMemberOutput = RouterOutputs["analytics"]["listBillingAccountUsageByMember"];
+export type AnalyticsListBillingAccountUsageByMemberItem = ExtractItem<AnalyticsListBillingAccountUsageByMemberOutput>;
+
 // ----------------------------------------------------------------------------
 // 📦 Router: notification
 // ----------------------------------------------------------------------------
 export type NotificationListMyNotificationsInput = RouterInputs["notification"]["listMyNotifications"];
 export type NotificationListMyNotificationsOutput = RouterOutputs["notification"]["listMyNotifications"];
 export type NotificationListMyNotificationsItem = ExtractItem<NotificationListMyNotificationsOutput>;
-
-export type NotificationMarkReadInput = RouterInputs["notification"]["markRead"];
-export type NotificationMarkReadOutput = RouterOutputs["notification"]["markRead"];
-export type NotificationMarkReadItem = ExtractItem<NotificationMarkReadOutput>;
-
-export type NotificationMarkAllReadInput = RouterInputs["notification"]["markAllRead"];
-export type NotificationMarkAllReadOutput = RouterOutputs["notification"]["markAllRead"];
-export type NotificationMarkAllReadItem = ExtractItem<NotificationMarkAllReadOutput>;
-
-export type NotificationArchiveInput = RouterInputs["notification"]["archive"];
-export type NotificationArchiveOutput = RouterOutputs["notification"]["archive"];
-export type NotificationArchiveItem = ExtractItem<NotificationArchiveOutput>;
-
-export type NotificationListInboxInput = RouterInputs["notification"]["listInbox"];
-export type NotificationListInboxOutput = RouterOutputs["notification"]["listInbox"];
-export type NotificationListInboxItem = ExtractItem<NotificationListInboxOutput>;
 
 export type NotificationGetInboxCountsInput = RouterInputs["notification"]["getInboxCounts"];
 export type NotificationGetInboxCountsOutput = RouterOutputs["notification"]["getInboxCounts"];
@@ -721,25 +997,57 @@ export type NotificationGetInboxFilterOptionsInput = RouterInputs["notification"
 export type NotificationGetInboxFilterOptionsOutput = RouterOutputs["notification"]["getInboxFilterOptions"];
 export type NotificationGetInboxFilterOptionsItem = ExtractItem<NotificationGetInboxFilterOptionsOutput>;
 
-export type NotificationGetSiteWatchLevelInput = RouterInputs["notification"]["getSiteWatchLevel"];
-export type NotificationGetSiteWatchLevelOutput = RouterOutputs["notification"]["getSiteWatchLevel"];
-export type NotificationGetSiteWatchLevelItem = ExtractItem<NotificationGetSiteWatchLevelOutput>;
+export type NotificationListInboxInput = RouterInputs["notification"]["listInbox"];
+export type NotificationListInboxOutput = RouterOutputs["notification"]["listInbox"];
+export type NotificationListInboxItem = ExtractItem<NotificationListInboxOutput>;
 
-export type NotificationSetSiteWatchLevelInput = RouterInputs["notification"]["setSiteWatchLevel"];
-export type NotificationSetSiteWatchLevelOutput = RouterOutputs["notification"]["setSiteWatchLevel"];
-export type NotificationSetSiteWatchLevelItem = ExtractItem<NotificationSetSiteWatchLevelOutput>;
+export type NotificationMarkReadInput = RouterInputs["notification"]["markRead"];
+export type NotificationMarkReadOutput = RouterOutputs["notification"]["markRead"];
+export type NotificationMarkReadItem = ExtractItem<NotificationMarkReadOutput>;
 
-export type NotificationGetPostWatchLevelInput = RouterInputs["notification"]["getPostWatchLevel"];
-export type NotificationGetPostWatchLevelOutput = RouterOutputs["notification"]["getPostWatchLevel"];
-export type NotificationGetPostWatchLevelItem = ExtractItem<NotificationGetPostWatchLevelOutput>;
+export type NotificationArchiveInput = RouterInputs["notification"]["archive"];
+export type NotificationArchiveOutput = RouterOutputs["notification"]["archive"];
+export type NotificationArchiveItem = ExtractItem<NotificationArchiveOutput>;
 
-export type NotificationSetPostWatchLevelInput = RouterInputs["notification"]["setPostWatchLevel"];
-export type NotificationSetPostWatchLevelOutput = RouterOutputs["notification"]["setPostWatchLevel"];
-export type NotificationSetPostWatchLevelItem = ExtractItem<NotificationSetPostWatchLevelOutput>;
+export type NotificationMarkAllReadInput = RouterInputs["notification"]["markAllRead"];
+export type NotificationMarkAllReadOutput = RouterOutputs["notification"]["markAllRead"];
+export type NotificationMarkAllReadItem = ExtractItem<NotificationMarkAllReadOutput>;
+
+export type NotificationGetWatchLevelInput = RouterInputs["notification"]["getWatchLevel"];
+export type NotificationGetWatchLevelOutput = RouterOutputs["notification"]["getWatchLevel"];
+export type NotificationGetWatchLevelItem = ExtractItem<NotificationGetWatchLevelOutput>;
+
+export type NotificationSetWatchLevelInput = RouterInputs["notification"]["setWatchLevel"];
+export type NotificationSetWatchLevelOutput = RouterOutputs["notification"]["setWatchLevel"];
+export type NotificationSetWatchLevelItem = ExtractItem<NotificationSetWatchLevelOutput>;
 
 export type NotificationGetMyWatchesInput = RouterInputs["notification"]["getMyWatches"];
 export type NotificationGetMyWatchesOutput = RouterOutputs["notification"]["getMyWatches"];
 export type NotificationGetMyWatchesItem = ExtractItem<NotificationGetMyWatchesOutput>;
+
+export type NotificationGetPreferencesInput = RouterInputs["notification"]["getPreferences"];
+export type NotificationGetPreferencesOutput = RouterOutputs["notification"]["getPreferences"];
+export type NotificationGetPreferencesItem = ExtractItem<NotificationGetPreferencesOutput>;
+
+export type NotificationUpdatePreferenceInput = RouterInputs["notification"]["updatePreference"];
+export type NotificationUpdatePreferenceOutput = RouterOutputs["notification"]["updatePreference"];
+export type NotificationUpdatePreferenceItem = ExtractItem<NotificationUpdatePreferenceOutput>;
+
+export type NotificationSetCoreIssueNotificationsInput = RouterInputs["notification"]["setCoreIssueNotifications"];
+export type NotificationSetCoreIssueNotificationsOutput = RouterOutputs["notification"]["setCoreIssueNotifications"];
+export type NotificationSetCoreIssueNotificationsItem = ExtractItem<NotificationSetCoreIssueNotificationsOutput>;
+
+export type NotificationGetEmailSettingsInput = RouterInputs["notification"]["getEmailSettings"];
+export type NotificationGetEmailSettingsOutput = RouterOutputs["notification"]["getEmailSettings"];
+export type NotificationGetEmailSettingsItem = ExtractItem<NotificationGetEmailSettingsOutput>;
+
+export type NotificationSetDefaultEmailInput = RouterInputs["notification"]["setDefaultEmail"];
+export type NotificationSetDefaultEmailOutput = RouterOutputs["notification"]["setDefaultEmail"];
+export type NotificationSetDefaultEmailItem = ExtractItem<NotificationSetDefaultEmailOutput>;
+
+export type NotificationUpsertEmailRouteInput = RouterInputs["notification"]["upsertEmailRoute"];
+export type NotificationUpsertEmailRouteOutput = RouterOutputs["notification"]["upsertEmailRoute"];
+export type NotificationUpsertEmailRouteItem = ExtractItem<NotificationUpsertEmailRouteOutput>;
 
 // ----------------------------------------------------------------------------
 // 📦 Router: defaultInstalls
@@ -755,6 +1063,18 @@ export type DefaultInstallsCreateDefaultInstallItem = ExtractItem<DefaultInstall
 export type DefaultInstallsDeleteDefaultInstallInput = RouterInputs["defaultInstalls"]["deleteDefaultInstall"];
 export type DefaultInstallsDeleteDefaultInstallOutput = RouterOutputs["defaultInstalls"]["deleteDefaultInstall"];
 export type DefaultInstallsDeleteDefaultInstallItem = ExtractItem<DefaultInstallsDeleteDefaultInstallOutput>;
+
+export type DefaultInstallsListAccessibleBillingAccountsInput = RouterInputs["defaultInstalls"]["listAccessibleBillingAccounts"];
+export type DefaultInstallsListAccessibleBillingAccountsOutput = RouterOutputs["defaultInstalls"]["listAccessibleBillingAccounts"];
+export type DefaultInstallsListAccessibleBillingAccountsItem = ExtractItem<DefaultInstallsListAccessibleBillingAccountsOutput>;
+
+export type DefaultInstallsListPendingOnboardingInput = RouterInputs["defaultInstalls"]["listPendingOnboarding"];
+export type DefaultInstallsListPendingOnboardingOutput = RouterOutputs["defaultInstalls"]["listPendingOnboarding"];
+export type DefaultInstallsListPendingOnboardingItem = ExtractItem<DefaultInstallsListPendingOnboardingOutput>;
+
+export type DefaultInstallsResolvePendingOnboardingInput = RouterInputs["defaultInstalls"]["resolvePendingOnboarding"];
+export type DefaultInstallsResolvePendingOnboardingOutput = RouterOutputs["defaultInstalls"]["resolvePendingOnboarding"];
+export type DefaultInstallsResolvePendingOnboardingItem = ExtractItem<DefaultInstallsResolvePendingOnboardingOutput>;
 
 // ----------------------------------------------------------------------------
 // 📦 Router: application
@@ -782,4 +1102,725 @@ export type ApplicationRotateSecretItem = ExtractItem<ApplicationRotateSecretOut
 export type ApplicationUpdateInput = RouterInputs["application"]["update"];
 export type ApplicationUpdateOutput = RouterOutputs["application"]["update"];
 export type ApplicationUpdateItem = ExtractItem<ApplicationUpdateOutput>;
+
+export type ApplicationUpsertMeterInput = RouterInputs["application"]["upsertMeter"];
+export type ApplicationUpsertMeterOutput = RouterOutputs["application"]["upsertMeter"];
+export type ApplicationUpsertMeterItem = ExtractItem<ApplicationUpsertMeterOutput>;
+
+export type ApplicationDeleteMeterInput = RouterInputs["application"]["deleteMeter"];
+export type ApplicationDeleteMeterOutput = RouterOutputs["application"]["deleteMeter"];
+export type ApplicationDeleteMeterItem = ExtractItem<ApplicationDeleteMeterOutput>;
+
+// ----------------------------------------------------------------------------
+// 📦 Router: discussion
+// ----------------------------------------------------------------------------
+export type DiscussionListInput = RouterInputs["discussion"]["list"];
+export type DiscussionListOutput = RouterOutputs["discussion"]["list"];
+export type DiscussionListItem = ExtractItem<DiscussionListOutput>;
+
+export type DiscussionListPostsInput = RouterInputs["discussion"]["listPosts"];
+export type DiscussionListPostsOutput = RouterOutputs["discussion"]["listPosts"];
+export type DiscussionListPostsItem = ExtractItem<DiscussionListPostsOutput>;
+
+export type DiscussionGetPostHistoriesInput = RouterInputs["discussion"]["getPostHistories"];
+export type DiscussionGetPostHistoriesOutput = RouterOutputs["discussion"]["getPostHistories"];
+export type DiscussionGetPostHistoriesItem = ExtractItem<DiscussionGetPostHistoriesOutput>;
+
+export type DiscussionCreateInput = RouterInputs["discussion"]["create"];
+export type DiscussionCreateOutput = RouterOutputs["discussion"]["create"];
+export type DiscussionCreateItem = ExtractItem<DiscussionCreateOutput>;
+
+export type DiscussionGetDetailInput = RouterInputs["discussion"]["getDetail"];
+export type DiscussionGetDetailOutput = RouterOutputs["discussion"]["getDetail"];
+export type DiscussionGetDetailItem = ExtractItem<DiscussionGetDetailOutput>;
+
+export type DiscussionPostCommentInput = RouterInputs["discussion"]["postComment"];
+export type DiscussionPostCommentOutput = RouterOutputs["discussion"]["postComment"];
+export type DiscussionPostCommentItem = ExtractItem<DiscussionPostCommentOutput>;
+
+export type DiscussionEditCommentInput = RouterInputs["discussion"]["editComment"];
+export type DiscussionEditCommentOutput = RouterOutputs["discussion"]["editComment"];
+export type DiscussionEditCommentItem = ExtractItem<DiscussionEditCommentOutput>;
+
+export type DiscussionModerateDiscussionInput = RouterInputs["discussion"]["moderateDiscussion"];
+export type DiscussionModerateDiscussionOutput = RouterOutputs["discussion"]["moderateDiscussion"];
+export type DiscussionModerateDiscussionItem = ExtractItem<DiscussionModerateDiscussionOutput>;
+
+export type DiscussionCloseInput = RouterInputs["discussion"]["close"];
+export type DiscussionCloseOutput = RouterOutputs["discussion"]["close"];
+export type DiscussionCloseItem = ExtractItem<DiscussionCloseOutput>;
+
+export type DiscussionReopenInput = RouterInputs["discussion"]["reopen"];
+export type DiscussionReopenOutput = RouterOutputs["discussion"]["reopen"];
+export type DiscussionReopenItem = ExtractItem<DiscussionReopenOutput>;
+
+export type DiscussionModeratePostInput = RouterInputs["discussion"]["moderatePost"];
+export type DiscussionModeratePostOutput = RouterOutputs["discussion"]["moderatePost"];
+export type DiscussionModeratePostItem = ExtractItem<DiscussionModeratePostOutput>;
+
+export type DiscussionBlockUserInput = RouterInputs["discussion"]["blockUser"];
+export type DiscussionBlockUserOutput = RouterOutputs["discussion"]["blockUser"];
+export type DiscussionBlockUserItem = ExtractItem<DiscussionBlockUserOutput>;
+
+export type DiscussionUnblockUserInput = RouterInputs["discussion"]["unblockUser"];
+export type DiscussionUnblockUserOutput = RouterOutputs["discussion"]["unblockUser"];
+export type DiscussionUnblockUserItem = ExtractItem<DiscussionUnblockUserOutput>;
+
+export type DiscussionListUserBlocksInput = RouterInputs["discussion"]["listUserBlocks"];
+export type DiscussionListUserBlocksOutput = RouterOutputs["discussion"]["listUserBlocks"];
+export type DiscussionListUserBlocksItem = ExtractItem<DiscussionListUserBlocksOutput>;
+
+export type DiscussionGetUserBlockInput = RouterInputs["discussion"]["getUserBlock"];
+export type DiscussionGetUserBlockOutput = RouterOutputs["discussion"]["getUserBlock"];
+export type DiscussionGetUserBlockItem = ExtractItem<DiscussionGetUserBlockOutput>;
+
+export type DiscussionEscalateUserBlockInput = RouterInputs["discussion"]["escalateUserBlock"];
+export type DiscussionEscalateUserBlockOutput = RouterOutputs["discussion"]["escalateUserBlock"];
+export type DiscussionEscalateUserBlockItem = ExtractItem<DiscussionEscalateUserBlockOutput>;
+
+export type DiscussionGetUserModerationProfileInput = RouterInputs["discussion"]["getUserModerationProfile"];
+export type DiscussionGetUserModerationProfileOutput = RouterOutputs["discussion"]["getUserModerationProfile"];
+export type DiscussionGetUserModerationProfileItem = ExtractItem<DiscussionGetUserModerationProfileOutput>;
+
+export type DiscussionSearchModerationUsersInput = RouterInputs["discussion"]["searchModerationUsers"];
+export type DiscussionSearchModerationUsersOutput = RouterOutputs["discussion"]["searchModerationUsers"];
+export type DiscussionSearchModerationUsersItem = ExtractItem<DiscussionSearchModerationUsersOutput>;
+
+// ----------------------------------------------------------------------------
+// 📦 Router: issue
+// ----------------------------------------------------------------------------
+export type IssueReportInput = RouterInputs["issue"]["report"];
+export type IssueReportOutput = RouterOutputs["issue"]["report"];
+export type IssueReportItem = ExtractItem<IssueReportOutput>;
+
+export type IssueListBySiteInput = RouterInputs["issue"]["listBySite"];
+export type IssueListBySiteOutput = RouterOutputs["issue"]["listBySite"];
+export type IssueListBySiteItem = ExtractItem<IssueListBySiteOutput>;
+
+export type IssueListMyReportedInput = RouterInputs["issue"]["listMyReported"];
+export type IssueListMyReportedOutput = RouterOutputs["issue"]["listMyReported"];
+export type IssueListMyReportedItem = ExtractItem<IssueListMyReportedOutput>;
+
+export type IssueUpdateStatusInput = RouterInputs["issue"]["updateStatus"];
+export type IssueUpdateStatusOutput = RouterOutputs["issue"]["updateStatus"];
+export type IssueUpdateStatusItem = ExtractItem<IssueUpdateStatusOutput>;
+
+export type IssueAssignInput = RouterInputs["issue"]["assign"];
+export type IssueAssignOutput = RouterOutputs["issue"]["assign"];
+export type IssueAssignItem = ExtractItem<IssueAssignOutput>;
+
+export type IssueGetDetailInput = RouterInputs["issue"]["getDetail"];
+export type IssueGetDetailOutput = RouterOutputs["issue"]["getDetail"];
+export type IssueGetDetailItem = ExtractItem<IssueGetDetailOutput>;
+
+// ----------------------------------------------------------------------------
+// 📦 Router: feed
+// ----------------------------------------------------------------------------
+export type FeedGetPersonalInput = RouterInputs["feed"]["getPersonal"];
+export type FeedGetPersonalOutput = RouterOutputs["feed"]["getPersonal"];
+export type FeedGetPersonalItem = ExtractItem<FeedGetPersonalOutput>;
+
+// ----------------------------------------------------------------------------
+// 📦 Router: team
+// ----------------------------------------------------------------------------
+export type TeamCreateInput = RouterInputs["team"]["create"];
+export type TeamCreateOutput = RouterOutputs["team"]["create"];
+export type TeamCreateItem = ExtractItem<TeamCreateOutput>;
+
+export type TeamUpdateInput = RouterInputs["team"]["update"];
+export type TeamUpdateOutput = RouterOutputs["team"]["update"];
+export type TeamUpdateItem = ExtractItem<TeamUpdateOutput>;
+
+export type TeamDeleteInput = RouterInputs["team"]["delete"];
+export type TeamDeleteOutput = RouterOutputs["team"]["delete"];
+export type TeamDeleteItem = ExtractItem<TeamDeleteOutput>;
+
+export type TeamGetByIdInput = RouterInputs["team"]["getById"];
+export type TeamGetByIdOutput = RouterOutputs["team"]["getById"];
+export type TeamGetByIdItem = ExtractItem<TeamGetByIdOutput>;
+
+export type TeamListByOrganizationInput = RouterInputs["team"]["listByOrganization"];
+export type TeamListByOrganizationOutput = RouterOutputs["team"]["listByOrganization"];
+export type TeamListByOrganizationItem = ExtractItem<TeamListByOrganizationOutput>;
+
+export type TeamAddMemberInput = RouterInputs["team"]["addMember"];
+export type TeamAddMemberOutput = RouterOutputs["team"]["addMember"];
+export type TeamAddMemberItem = ExtractItem<TeamAddMemberOutput>;
+
+export type TeamRemoveMemberInput = RouterInputs["team"]["removeMember"];
+export type TeamRemoveMemberOutput = RouterOutputs["team"]["removeMember"];
+export type TeamRemoveMemberItem = ExtractItem<TeamRemoveMemberOutput>;
+
+export type TeamUpdateMemberRoleInput = RouterInputs["team"]["updateMemberRole"];
+export type TeamUpdateMemberRoleOutput = RouterOutputs["team"]["updateMemberRole"];
+export type TeamUpdateMemberRoleItem = ExtractItem<TeamUpdateMemberRoleOutput>;
+
+export type TeamListMembersInput = RouterInputs["team"]["listMembers"];
+export type TeamListMembersOutput = RouterOutputs["team"]["listMembers"];
+export type TeamListMembersItem = ExtractItem<TeamListMembersOutput>;
+
+export type TeamAssignToSiteInput = RouterInputs["team"]["assignToSite"];
+export type TeamAssignToSiteOutput = RouterOutputs["team"]["assignToSite"];
+export type TeamAssignToSiteItem = ExtractItem<TeamAssignToSiteOutput>;
+
+export type TeamRemoveFromSiteInput = RouterInputs["team"]["removeFromSite"];
+export type TeamRemoveFromSiteOutput = RouterOutputs["team"]["removeFromSite"];
+export type TeamRemoveFromSiteItem = ExtractItem<TeamRemoveFromSiteOutput>;
+
+export type TeamListSiteAssignmentsInput = RouterInputs["team"]["listSiteAssignments"];
+export type TeamListSiteAssignmentsOutput = RouterOutputs["team"]["listSiteAssignments"];
+export type TeamListSiteAssignmentsItem = ExtractItem<TeamListSiteAssignmentsOutput>;
+
+// ----------------------------------------------------------------------------
+// 📦 Router: enterprise
+// ----------------------------------------------------------------------------
+export type EnterpriseCreateInput = RouterInputs["enterprise"]["create"];
+export type EnterpriseCreateOutput = RouterOutputs["enterprise"]["create"];
+export type EnterpriseCreateItem = ExtractItem<EnterpriseCreateOutput>;
+
+export type EnterpriseGetInput = RouterInputs["enterprise"]["get"];
+export type EnterpriseGetOutput = RouterOutputs["enterprise"]["get"];
+export type EnterpriseGetItem = ExtractItem<EnterpriseGetOutput>;
+
+export type EnterpriseGetSSOGatewayInput = RouterInputs["enterprise"]["getSSOGateway"];
+export type EnterpriseGetSSOGatewayOutput = RouterOutputs["enterprise"]["getSSOGateway"];
+export type EnterpriseGetSSOGatewayItem = ExtractItem<EnterpriseGetSSOGatewayOutput>;
+
+export type EnterpriseUpdateInput = RouterInputs["enterprise"]["update"];
+export type EnterpriseUpdateOutput = RouterOutputs["enterprise"]["update"];
+export type EnterpriseUpdateItem = ExtractItem<EnterpriseUpdateOutput>;
+
+export type EnterpriseListMyInput = RouterInputs["enterprise"]["listMy"];
+export type EnterpriseListMyOutput = RouterOutputs["enterprise"]["listMy"];
+export type EnterpriseListMyItem = ExtractItem<EnterpriseListMyOutput>;
+
+export type EnterpriseLinkOrganizationInput = RouterInputs["enterprise"]["linkOrganization"];
+export type EnterpriseLinkOrganizationOutput = RouterOutputs["enterprise"]["linkOrganization"];
+export type EnterpriseLinkOrganizationItem = ExtractItem<EnterpriseLinkOrganizationOutput>;
+
+export type EnterprisePreviewUnlinkOrganizationInput = RouterInputs["enterprise"]["previewUnlinkOrganization"];
+export type EnterprisePreviewUnlinkOrganizationOutput = RouterOutputs["enterprise"]["previewUnlinkOrganization"];
+export type EnterprisePreviewUnlinkOrganizationItem = ExtractItem<EnterprisePreviewUnlinkOrganizationOutput>;
+
+export type EnterpriseUnlinkOrganizationInput = RouterInputs["enterprise"]["unlinkOrganization"];
+export type EnterpriseUnlinkOrganizationOutput = RouterOutputs["enterprise"]["unlinkOrganization"];
+export type EnterpriseUnlinkOrganizationItem = ExtractItem<EnterpriseUnlinkOrganizationOutput>;
+
+export type EnterpriseListOrganizationsInput = RouterInputs["enterprise"]["listOrganizations"];
+export type EnterpriseListOrganizationsOutput = RouterOutputs["enterprise"]["listOrganizations"];
+export type EnterpriseListOrganizationsItem = ExtractItem<EnterpriseListOrganizationsOutput>;
+
+export type EnterpriseRestoreOrganizationInput = RouterInputs["enterprise"]["restoreOrganization"];
+export type EnterpriseRestoreOrganizationOutput = RouterOutputs["enterprise"]["restoreOrganization"];
+export type EnterpriseRestoreOrganizationItem = ExtractItem<EnterpriseRestoreOrganizationOutput>;
+
+export type EnterpriseListMembersInput = RouterInputs["enterprise"]["listMembers"];
+export type EnterpriseListMembersOutput = RouterOutputs["enterprise"]["listMembers"];
+export type EnterpriseListMembersItem = ExtractItem<EnterpriseListMembersOutput>;
+
+export type EnterpriseListPeopleInput = RouterInputs["enterprise"]["listPeople"];
+export type EnterpriseListPeopleOutput = RouterOutputs["enterprise"]["listPeople"];
+export type EnterpriseListPeopleItem = ExtractItem<EnterpriseListPeopleOutput>;
+
+export type EnterpriseAddMemberInput = RouterInputs["enterprise"]["addMember"];
+export type EnterpriseAddMemberOutput = RouterOutputs["enterprise"]["addMember"];
+export type EnterpriseAddMemberItem = ExtractItem<EnterpriseAddMemberOutput>;
+
+export type EnterpriseUpdateMemberRoleInput = RouterInputs["enterprise"]["updateMemberRole"];
+export type EnterpriseUpdateMemberRoleOutput = RouterOutputs["enterprise"]["updateMemberRole"];
+export type EnterpriseUpdateMemberRoleItem = ExtractItem<EnterpriseUpdateMemberRoleOutput>;
+
+export type EnterpriseRemoveMemberInput = RouterInputs["enterprise"]["removeMember"];
+export type EnterpriseRemoveMemberOutput = RouterOutputs["enterprise"]["removeMember"];
+export type EnterpriseRemoveMemberItem = ExtractItem<EnterpriseRemoveMemberOutput>;
+
+export type EnterpriseConfigureSAMLInput = RouterInputs["enterprise"]["configureSAML"];
+export type EnterpriseConfigureSAMLOutput = RouterOutputs["enterprise"]["configureSAML"];
+export type EnterpriseConfigureSAMLItem = ExtractItem<EnterpriseConfigureSAMLOutput>;
+
+export type EnterpriseDisableSSOInput = RouterInputs["enterprise"]["disableSSO"];
+export type EnterpriseDisableSSOOutput = RouterOutputs["enterprise"]["disableSSO"];
+export type EnterpriseDisableSSOItem = ExtractItem<EnterpriseDisableSSOOutput>;
+
+export type EnterpriseGetSSODetailsInput = RouterInputs["enterprise"]["getSSODetails"];
+export type EnterpriseGetSSODetailsOutput = RouterOutputs["enterprise"]["getSSODetails"];
+export type EnterpriseGetSSODetailsItem = ExtractItem<EnterpriseGetSSODetailsOutput>;
+
+export type EnterpriseListTeamsInput = RouterInputs["enterprise"]["listTeams"];
+export type EnterpriseListTeamsOutput = RouterOutputs["enterprise"]["listTeams"];
+export type EnterpriseListTeamsItem = ExtractItem<EnterpriseListTeamsOutput>;
+
+export type EnterpriseCreateTeamInput = RouterInputs["enterprise"]["createTeam"];
+export type EnterpriseCreateTeamOutput = RouterOutputs["enterprise"]["createTeam"];
+export type EnterpriseCreateTeamItem = ExtractItem<EnterpriseCreateTeamOutput>;
+
+export type EnterpriseUpdateTeamInput = RouterInputs["enterprise"]["updateTeam"];
+export type EnterpriseUpdateTeamOutput = RouterOutputs["enterprise"]["updateTeam"];
+export type EnterpriseUpdateTeamItem = ExtractItem<EnterpriseUpdateTeamOutput>;
+
+export type EnterpriseDeleteTeamInput = RouterInputs["enterprise"]["deleteTeam"];
+export type EnterpriseDeleteTeamOutput = RouterOutputs["enterprise"]["deleteTeam"];
+export type EnterpriseDeleteTeamItem = ExtractItem<EnterpriseDeleteTeamOutput>;
+
+export type EnterpriseListTeamMembersInput = RouterInputs["enterprise"]["listTeamMembers"];
+export type EnterpriseListTeamMembersOutput = RouterOutputs["enterprise"]["listTeamMembers"];
+export type EnterpriseListTeamMembersItem = ExtractItem<EnterpriseListTeamMembersOutput>;
+
+export type EnterpriseAddTeamMemberInput = RouterInputs["enterprise"]["addTeamMember"];
+export type EnterpriseAddTeamMemberOutput = RouterOutputs["enterprise"]["addTeamMember"];
+export type EnterpriseAddTeamMemberItem = ExtractItem<EnterpriseAddTeamMemberOutput>;
+
+export type EnterpriseUpdateTeamMemberRoleInput = RouterInputs["enterprise"]["updateTeamMemberRole"];
+export type EnterpriseUpdateTeamMemberRoleOutput = RouterOutputs["enterprise"]["updateTeamMemberRole"];
+export type EnterpriseUpdateTeamMemberRoleItem = ExtractItem<EnterpriseUpdateTeamMemberRoleOutput>;
+
+export type EnterpriseRemoveTeamMemberInput = RouterInputs["enterprise"]["removeTeamMember"];
+export type EnterpriseRemoveTeamMemberOutput = RouterOutputs["enterprise"]["removeTeamMember"];
+export type EnterpriseRemoveTeamMemberItem = ExtractItem<EnterpriseRemoveTeamMemberOutput>;
+
+export type EnterpriseListAvailableForOrgInput = RouterInputs["enterprise"]["listAvailableForOrg"];
+export type EnterpriseListAvailableForOrgOutput = RouterOutputs["enterprise"]["listAvailableForOrg"];
+export type EnterpriseListAvailableForOrgItem = ExtractItem<EnterpriseListAvailableForOrgOutput>;
+
+export type EnterpriseUpdateTeamIdpMappingInput = RouterInputs["enterprise"]["updateTeamIdpMapping"];
+export type EnterpriseUpdateTeamIdpMappingOutput = RouterOutputs["enterprise"]["updateTeamIdpMapping"];
+export type EnterpriseUpdateTeamIdpMappingItem = ExtractItem<EnterpriseUpdateTeamIdpMappingOutput>;
+
+export type EnterpriseListDomainsInput = RouterInputs["enterprise"]["listDomains"];
+export type EnterpriseListDomainsOutput = RouterOutputs["enterprise"]["listDomains"];
+export type EnterpriseListDomainsItem = ExtractItem<EnterpriseListDomainsOutput>;
+
+export type EnterpriseAddDomainInput = RouterInputs["enterprise"]["addDomain"];
+export type EnterpriseAddDomainOutput = RouterOutputs["enterprise"]["addDomain"];
+export type EnterpriseAddDomainItem = ExtractItem<EnterpriseAddDomainOutput>;
+
+export type EnterpriseRemoveDomainInput = RouterInputs["enterprise"]["removeDomain"];
+export type EnterpriseRemoveDomainOutput = RouterOutputs["enterprise"]["removeDomain"];
+export type EnterpriseRemoveDomainItem = ExtractItem<EnterpriseRemoveDomainOutput>;
+
+export type EnterpriseSetPrimaryDomainInput = RouterInputs["enterprise"]["setPrimaryDomain"];
+export type EnterpriseSetPrimaryDomainOutput = RouterOutputs["enterprise"]["setPrimaryDomain"];
+export type EnterpriseSetPrimaryDomainItem = ExtractItem<EnterpriseSetPrimaryDomainOutput>;
+
+// ----------------------------------------------------------------------------
+// 📦 Router: billing
+// ----------------------------------------------------------------------------
+export type BillingGetMyBillingAccountsInput = RouterInputs["billing"]["getMyBillingAccounts"];
+export type BillingGetMyBillingAccountsOutput = RouterOutputs["billing"]["getMyBillingAccounts"];
+export type BillingGetMyBillingAccountsItem = ExtractItem<BillingGetMyBillingAccountsOutput>;
+
+export type BillingGetBillingAccountDetailsInput = RouterInputs["billing"]["getBillingAccountDetails"];
+export type BillingGetBillingAccountDetailsOutput = RouterOutputs["billing"]["getBillingAccountDetails"];
+export type BillingGetBillingAccountDetailsItem = ExtractItem<BillingGetBillingAccountDetailsOutput>;
+
+export type BillingGetBillingRuntimeConfigInput = RouterInputs["billing"]["getBillingRuntimeConfig"];
+export type BillingGetBillingRuntimeConfigOutput = RouterOutputs["billing"]["getBillingRuntimeConfig"];
+export type BillingGetBillingRuntimeConfigItem = ExtractItem<BillingGetBillingRuntimeConfigOutput>;
+
+export type BillingCreateBillingAccountInput = RouterInputs["billing"]["createBillingAccount"];
+export type BillingCreateBillingAccountOutput = RouterOutputs["billing"]["createBillingAccount"];
+export type BillingCreateBillingAccountItem = ExtractItem<BillingCreateBillingAccountOutput>;
+
+export type BillingUpdateBillingAccountInput = RouterInputs["billing"]["updateBillingAccount"];
+export type BillingUpdateBillingAccountOutput = RouterOutputs["billing"]["updateBillingAccount"];
+export type BillingUpdateBillingAccountItem = ExtractItem<BillingUpdateBillingAccountOutput>;
+
+export type BillingAssignOrganizationBillingAccountInput = RouterInputs["billing"]["assignOrganizationBillingAccount"];
+export type BillingAssignOrganizationBillingAccountOutput = RouterOutputs["billing"]["assignOrganizationBillingAccount"];
+export type BillingAssignOrganizationBillingAccountItem = ExtractItem<BillingAssignOrganizationBillingAccountOutput>;
+
+export type BillingAssignEnterpriseBillingAccountInput = RouterInputs["billing"]["assignEnterpriseBillingAccount"];
+export type BillingAssignEnterpriseBillingAccountOutput = RouterOutputs["billing"]["assignEnterpriseBillingAccount"];
+export type BillingAssignEnterpriseBillingAccountItem = ExtractItem<BillingAssignEnterpriseBillingAccountOutput>;
+
+export type BillingGetBillingAccountFundedSummaryInput = RouterInputs["billing"]["getBillingAccountFundedSummary"];
+export type BillingGetBillingAccountFundedSummaryOutput = RouterOutputs["billing"]["getBillingAccountFundedSummary"];
+export type BillingGetBillingAccountFundedSummaryItem = ExtractItem<BillingGetBillingAccountFundedSummaryOutput>;
+
+export type BillingListBillingAccountFundedResourcesInput = RouterInputs["billing"]["listBillingAccountFundedResources"];
+export type BillingListBillingAccountFundedResourcesOutput = RouterOutputs["billing"]["listBillingAccountFundedResources"];
+export type BillingListBillingAccountFundedResourcesItem = ExtractItem<BillingListBillingAccountFundedResourcesOutput>;
+
+export type BillingListBillingAccountInvoicesInput = RouterInputs["billing"]["listBillingAccountInvoices"];
+export type BillingListBillingAccountInvoicesOutput = RouterOutputs["billing"]["listBillingAccountInvoices"];
+export type BillingListBillingAccountInvoicesItem = ExtractItem<BillingListBillingAccountInvoicesOutput>;
+
+export type BillingPayBillingAccountInvoiceInput = RouterInputs["billing"]["payBillingAccountInvoice"];
+export type BillingPayBillingAccountInvoiceOutput = RouterOutputs["billing"]["payBillingAccountInvoice"];
+export type BillingPayBillingAccountInvoiceItem = ExtractItem<BillingPayBillingAccountInvoiceOutput>;
+
+export type BillingSyncBillingAccountInvoicesInput = RouterInputs["billing"]["syncBillingAccountInvoices"];
+export type BillingSyncBillingAccountInvoicesOutput = RouterOutputs["billing"]["syncBillingAccountInvoices"];
+export type BillingSyncBillingAccountInvoicesItem = ExtractItem<BillingSyncBillingAccountInvoicesOutput>;
+
+export type BillingGetUpcomingInvoicePreviewInput = RouterInputs["billing"]["getUpcomingInvoicePreview"];
+export type BillingGetUpcomingInvoicePreviewOutput = RouterOutputs["billing"]["getUpcomingInvoicePreview"];
+export type BillingGetUpcomingInvoicePreviewItem = ExtractItem<BillingGetUpcomingInvoicePreviewOutput>;
+
+export type BillingListBillingAccountMembersInput = RouterInputs["billing"]["listBillingAccountMembers"];
+export type BillingListBillingAccountMembersOutput = RouterOutputs["billing"]["listBillingAccountMembers"];
+export type BillingListBillingAccountMembersItem = ExtractItem<BillingListBillingAccountMembersOutput>;
+
+export type BillingListBillingAccountInvitationsInput = RouterInputs["billing"]["listBillingAccountInvitations"];
+export type BillingListBillingAccountInvitationsOutput = RouterOutputs["billing"]["listBillingAccountInvitations"];
+export type BillingListBillingAccountInvitationsItem = ExtractItem<BillingListBillingAccountInvitationsOutput>;
+
+export type BillingInviteBillingAccountMemberInput = RouterInputs["billing"]["inviteBillingAccountMember"];
+export type BillingInviteBillingAccountMemberOutput = RouterOutputs["billing"]["inviteBillingAccountMember"];
+export type BillingInviteBillingAccountMemberItem = ExtractItem<BillingInviteBillingAccountMemberOutput>;
+
+export type BillingResendBillingAccountInvitationInput = RouterInputs["billing"]["resendBillingAccountInvitation"];
+export type BillingResendBillingAccountInvitationOutput = RouterOutputs["billing"]["resendBillingAccountInvitation"];
+export type BillingResendBillingAccountInvitationItem = ExtractItem<BillingResendBillingAccountInvitationOutput>;
+
+export type BillingRevokeBillingAccountInvitationInput = RouterInputs["billing"]["revokeBillingAccountInvitation"];
+export type BillingRevokeBillingAccountInvitationOutput = RouterOutputs["billing"]["revokeBillingAccountInvitation"];
+export type BillingRevokeBillingAccountInvitationItem = ExtractItem<BillingRevokeBillingAccountInvitationOutput>;
+
+export type BillingListMyBillingAccountInvitationsInput = RouterInputs["billing"]["listMyBillingAccountInvitations"];
+export type BillingListMyBillingAccountInvitationsOutput = RouterOutputs["billing"]["listMyBillingAccountInvitations"];
+export type BillingListMyBillingAccountInvitationsItem = ExtractItem<BillingListMyBillingAccountInvitationsOutput>;
+
+export type BillingProcessBillingAccountInvitationInput = RouterInputs["billing"]["processBillingAccountInvitation"];
+export type BillingProcessBillingAccountInvitationOutput = RouterOutputs["billing"]["processBillingAccountInvitation"];
+export type BillingProcessBillingAccountInvitationItem = ExtractItem<BillingProcessBillingAccountInvitationOutput>;
+
+export type BillingUpdateBillingAccountMemberRoleInput = RouterInputs["billing"]["updateBillingAccountMemberRole"];
+export type BillingUpdateBillingAccountMemberRoleOutput = RouterOutputs["billing"]["updateBillingAccountMemberRole"];
+export type BillingUpdateBillingAccountMemberRoleItem = ExtractItem<BillingUpdateBillingAccountMemberRoleOutput>;
+
+export type BillingRemoveBillingAccountMemberInput = RouterInputs["billing"]["removeBillingAccountMember"];
+export type BillingRemoveBillingAccountMemberOutput = RouterOutputs["billing"]["removeBillingAccountMember"];
+export type BillingRemoveBillingAccountMemberItem = ExtractItem<BillingRemoveBillingAccountMemberOutput>;
+
+export type BillingTransferBillingAccountOwnershipInput = RouterInputs["billing"]["transferBillingAccountOwnership"];
+export type BillingTransferBillingAccountOwnershipOutput = RouterOutputs["billing"]["transferBillingAccountOwnership"];
+export type BillingTransferBillingAccountOwnershipItem = ExtractItem<BillingTransferBillingAccountOwnershipOutput>;
+
+export type BillingGetEnterprisePlanSummaryInput = RouterInputs["billing"]["getEnterprisePlanSummary"];
+export type BillingGetEnterprisePlanSummaryOutput = RouterOutputs["billing"]["getEnterprisePlanSummary"];
+export type BillingGetEnterprisePlanSummaryItem = ExtractItem<BillingGetEnterprisePlanSummaryOutput>;
+
+export type BillingCreateSetupIntentInput = RouterInputs["billing"]["createSetupIntent"];
+export type BillingCreateSetupIntentOutput = RouterOutputs["billing"]["createSetupIntent"];
+export type BillingCreateSetupIntentItem = ExtractItem<BillingCreateSetupIntentOutput>;
+
+export type BillingSyncPaymentMethodsInput = RouterInputs["billing"]["syncPaymentMethods"];
+export type BillingSyncPaymentMethodsOutput = RouterOutputs["billing"]["syncPaymentMethods"];
+export type BillingSyncPaymentMethodsItem = ExtractItem<BillingSyncPaymentMethodsOutput>;
+
+export type BillingSetDefaultPaymentMethodInput = RouterInputs["billing"]["setDefaultPaymentMethod"];
+export type BillingSetDefaultPaymentMethodOutput = RouterOutputs["billing"]["setDefaultPaymentMethod"];
+export type BillingSetDefaultPaymentMethodItem = ExtractItem<BillingSetDefaultPaymentMethodOutput>;
+
+export type BillingRemovePaymentMethodInput = RouterInputs["billing"]["removePaymentMethod"];
+export type BillingRemovePaymentMethodOutput = RouterOutputs["billing"]["removePaymentMethod"];
+export type BillingRemovePaymentMethodItem = ExtractItem<BillingRemovePaymentMethodOutput>;
+
+export type BillingCreatePortalSessionInput = RouterInputs["billing"]["createPortalSession"];
+export type BillingCreatePortalSessionOutput = RouterOutputs["billing"]["createPortalSession"];
+export type BillingCreatePortalSessionItem = ExtractItem<BillingCreatePortalSessionOutput>;
+
+export type BillingSyncListingToStripeInput = RouterInputs["billing"]["syncListingToStripe"];
+export type BillingSyncListingToStripeOutput = RouterOutputs["billing"]["syncListingToStripe"];
+export type BillingSyncListingToStripeItem = ExtractItem<BillingSyncListingToStripeOutput>;
+
+export type BillingCreateMarketplaceCheckoutSessionInput = RouterInputs["billing"]["createMarketplaceCheckoutSession"];
+export type BillingCreateMarketplaceCheckoutSessionOutput = RouterOutputs["billing"]["createMarketplaceCheckoutSession"];
+export type BillingCreateMarketplaceCheckoutSessionItem = ExtractItem<BillingCreateMarketplaceCheckoutSessionOutput>;
+
+export type BillingInstallWithSavedPaymentMethodInput = RouterInputs["billing"]["installWithSavedPaymentMethod"];
+export type BillingInstallWithSavedPaymentMethodOutput = RouterOutputs["billing"]["installWithSavedPaymentMethod"];
+export type BillingInstallWithSavedPaymentMethodItem = ExtractItem<BillingInstallWithSavedPaymentMethodOutput>;
+
+export type BillingRecordApplicationMeterEventInput = RouterInputs["billing"]["recordApplicationMeterEvent"];
+export type BillingRecordApplicationMeterEventOutput = RouterOutputs["billing"]["recordApplicationMeterEvent"];
+export type BillingRecordApplicationMeterEventItem = ExtractItem<BillingRecordApplicationMeterEventOutput>;
+
+export type BillingSyncPendingMeterEventsInput = RouterInputs["billing"]["syncPendingMeterEvents"];
+export type BillingSyncPendingMeterEventsOutput = RouterOutputs["billing"]["syncPendingMeterEvents"];
+export type BillingSyncPendingMeterEventsItem = ExtractItem<BillingSyncPendingMeterEventsOutput>;
+
+export type BillingSyncPendingRevenueEventsInput = RouterInputs["billing"]["syncPendingRevenueEvents"];
+export type BillingSyncPendingRevenueEventsOutput = RouterOutputs["billing"]["syncPendingRevenueEvents"];
+export type BillingSyncPendingRevenueEventsItem = ExtractItem<BillingSyncPendingRevenueEventsOutput>;
+
+export type BillingSyncUsageSnapshotInput = RouterInputs["billing"]["syncUsageSnapshot"];
+export type BillingSyncUsageSnapshotOutput = RouterOutputs["billing"]["syncUsageSnapshot"];
+export type BillingSyncUsageSnapshotItem = ExtractItem<BillingSyncUsageSnapshotOutput>;
+
+export type BillingSyncVectorStoreStorageSnapshotsInput = RouterInputs["billing"]["syncVectorStoreStorageSnapshots"];
+export type BillingSyncVectorStoreStorageSnapshotsOutput = RouterOutputs["billing"]["syncVectorStoreStorageSnapshots"];
+export type BillingSyncVectorStoreStorageSnapshotsItem = ExtractItem<BillingSyncVectorStoreStorageSnapshotsOutput>;
+
+export type BillingListPlatformPlansInput = RouterInputs["billing"]["listPlatformPlans"];
+export type BillingListPlatformPlansOutput = RouterOutputs["billing"]["listPlatformPlans"];
+export type BillingListPlatformPlansItem = ExtractItem<BillingListPlatformPlansOutput>;
+
+export type BillingUpdatePlatformPlanInput = RouterInputs["billing"]["updatePlatformPlan"];
+export type BillingUpdatePlatformPlanOutput = RouterOutputs["billing"]["updatePlatformPlan"];
+export type BillingUpdatePlatformPlanItem = ExtractItem<BillingUpdatePlatformPlanOutput>;
+
+export type BillingAddPlatformPlanPriceInput = RouterInputs["billing"]["addPlatformPlanPrice"];
+export type BillingAddPlatformPlanPriceOutput = RouterOutputs["billing"]["addPlatformPlanPrice"];
+export type BillingAddPlatformPlanPriceItem = ExtractItem<BillingAddPlatformPlanPriceOutput>;
+
+export type BillingUpdatePlatformPlanPriceStatusInput = RouterInputs["billing"]["updatePlatformPlanPriceStatus"];
+export type BillingUpdatePlatformPlanPriceStatusOutput = RouterOutputs["billing"]["updatePlatformPlanPriceStatus"];
+export type BillingUpdatePlatformPlanPriceStatusItem = ExtractItem<BillingUpdatePlatformPlanPriceStatusOutput>;
+
+export type BillingSyncCanonicalPlatformResourcesInput = RouterInputs["billing"]["syncCanonicalPlatformResources"];
+export type BillingSyncCanonicalPlatformResourcesOutput = RouterOutputs["billing"]["syncCanonicalPlatformResources"];
+export type BillingSyncCanonicalPlatformResourcesItem = ExtractItem<BillingSyncCanonicalPlatformResourcesOutput>;
+
+export type BillingGetPlatformPlanDetailsInput = RouterInputs["billing"]["getPlatformPlanDetails"];
+export type BillingGetPlatformPlanDetailsOutput = RouterOutputs["billing"]["getPlatformPlanDetails"];
+export type BillingGetPlatformPlanDetailsItem = ExtractItem<BillingGetPlatformPlanDetailsOutput>;
+
+export type BillingListPlatformPlanSubscribersInput = RouterInputs["billing"]["listPlatformPlanSubscribers"];
+export type BillingListPlatformPlanSubscribersOutput = RouterOutputs["billing"]["listPlatformPlanSubscribers"];
+export type BillingListPlatformPlanSubscribersItem = ExtractItem<BillingListPlatformPlanSubscribersOutput>;
+
+export type BillingListPlatformPlanRevenueEventsInput = RouterInputs["billing"]["listPlatformPlanRevenueEvents"];
+export type BillingListPlatformPlanRevenueEventsOutput = RouterOutputs["billing"]["listPlatformPlanRevenueEvents"];
+export type BillingListPlatformPlanRevenueEventsItem = ExtractItem<BillingListPlatformPlanRevenueEventsOutput>;
+
+export type BillingGetOrganizationPlanSummaryInput = RouterInputs["billing"]["getOrganizationPlanSummary"];
+export type BillingGetOrganizationPlanSummaryOutput = RouterOutputs["billing"]["getOrganizationPlanSummary"];
+export type BillingGetOrganizationPlanSummaryItem = ExtractItem<BillingGetOrganizationPlanSummaryOutput>;
+
+export type BillingGetOrganizationCreationStatusInput = RouterInputs["billing"]["getOrganizationCreationStatus"];
+export type BillingGetOrganizationCreationStatusOutput = RouterOutputs["billing"]["getOrganizationCreationStatus"];
+export type BillingGetOrganizationCreationStatusItem = ExtractItem<BillingGetOrganizationCreationStatusOutput>;
+
+export type BillingGetCollaboratorSeatStatusInput = RouterInputs["billing"]["getCollaboratorSeatStatus"];
+export type BillingGetCollaboratorSeatStatusOutput = RouterOutputs["billing"]["getCollaboratorSeatStatus"];
+export type BillingGetCollaboratorSeatStatusItem = ExtractItem<BillingGetCollaboratorSeatStatusOutput>;
+
+export type BillingResumeOrganizationPlanSubscriptionInput = RouterInputs["billing"]["resumeOrganizationPlanSubscription"];
+export type BillingResumeOrganizationPlanSubscriptionOutput = RouterOutputs["billing"]["resumeOrganizationPlanSubscription"];
+export type BillingResumeOrganizationPlanSubscriptionItem = ExtractItem<BillingResumeOrganizationPlanSubscriptionOutput>;
+
+export type BillingGetBillingAccountPlanSummaryInput = RouterInputs["billing"]["getBillingAccountPlanSummary"];
+export type BillingGetBillingAccountPlanSummaryOutput = RouterOutputs["billing"]["getBillingAccountPlanSummary"];
+export type BillingGetBillingAccountPlanSummaryItem = ExtractItem<BillingGetBillingAccountPlanSummaryOutput>;
+
+export type BillingAdjustBillingAccountAddonQuantityInput = RouterInputs["billing"]["adjustBillingAccountAddonQuantity"];
+export type BillingAdjustBillingAccountAddonQuantityOutput = RouterOutputs["billing"]["adjustBillingAccountAddonQuantity"];
+export type BillingAdjustBillingAccountAddonQuantityItem = ExtractItem<BillingAdjustBillingAccountAddonQuantityOutput>;
+
+export type BillingPreviewCapacityReductionInput = RouterInputs["billing"]["previewCapacityReduction"];
+export type BillingPreviewCapacityReductionOutput = RouterOutputs["billing"]["previewCapacityReduction"];
+export type BillingPreviewCapacityReductionItem = ExtractItem<BillingPreviewCapacityReductionOutput>;
+
+export type BillingAdjustBillingAccountAddonQuantitiesBatchInput = RouterInputs["billing"]["adjustBillingAccountAddonQuantitiesBatch"];
+export type BillingAdjustBillingAccountAddonQuantitiesBatchOutput = RouterOutputs["billing"]["adjustBillingAccountAddonQuantitiesBatch"];
+export type BillingAdjustBillingAccountAddonQuantitiesBatchItem = ExtractItem<BillingAdjustBillingAccountAddonQuantitiesBatchOutput>;
+
+export type BillingCancelAllBillingAccountEntitlementsInput = RouterInputs["billing"]["cancelAllBillingAccountEntitlements"];
+export type BillingCancelAllBillingAccountEntitlementsOutput = RouterOutputs["billing"]["cancelAllBillingAccountEntitlements"];
+export type BillingCancelAllBillingAccountEntitlementsItem = ExtractItem<BillingCancelAllBillingAccountEntitlementsOutput>;
+
+export type BillingEvaluateFundingReadinessInput = RouterInputs["billing"]["evaluateFundingReadiness"];
+export type BillingEvaluateFundingReadinessOutput = RouterOutputs["billing"]["evaluateFundingReadiness"];
+export type BillingEvaluateFundingReadinessItem = ExtractItem<BillingEvaluateFundingReadinessOutput>;
+
+export type BillingGetEntitlementPoolSummaryInput = RouterInputs["billing"]["getEntitlementPoolSummary"];
+export type BillingGetEntitlementPoolSummaryOutput = RouterOutputs["billing"]["getEntitlementPoolSummary"];
+export type BillingGetEntitlementPoolSummaryItem = ExtractItem<BillingGetEntitlementPoolSummaryOutput>;
+
+export type BillingListEntitlementAllocationsInput = RouterInputs["billing"]["listEntitlementAllocations"];
+export type BillingListEntitlementAllocationsOutput = RouterOutputs["billing"]["listEntitlementAllocations"];
+export type BillingListEntitlementAllocationsItem = ExtractItem<BillingListEntitlementAllocationsOutput>;
+
+export type BillingAssignEntitlementInput = RouterInputs["billing"]["assignEntitlement"];
+export type BillingAssignEntitlementOutput = RouterOutputs["billing"]["assignEntitlement"];
+export type BillingAssignEntitlementItem = ExtractItem<BillingAssignEntitlementOutput>;
+
+export type BillingRevokeEntitlementInput = RouterInputs["billing"]["revokeEntitlement"];
+export type BillingRevokeEntitlementOutput = RouterOutputs["billing"]["revokeEntitlement"];
+export type BillingRevokeEntitlementItem = ExtractItem<BillingRevokeEntitlementOutput>;
+
+export type BillingReassignEntitlementInput = RouterInputs["billing"]["reassignEntitlement"];
+export type BillingReassignEntitlementOutput = RouterOutputs["billing"]["reassignEntitlement"];
+export type BillingReassignEntitlementItem = ExtractItem<BillingReassignEntitlementOutput>;
+
+export type BillingUpdateBillingAccountGovernanceInput = RouterInputs["billing"]["updateBillingAccountGovernance"];
+export type BillingUpdateBillingAccountGovernanceOutput = RouterOutputs["billing"]["updateBillingAccountGovernance"];
+export type BillingUpdateBillingAccountGovernanceItem = ExtractItem<BillingUpdateBillingAccountGovernanceOutput>;
+
+export type BillingCreateBillingApprovalRequestInput = RouterInputs["billing"]["createBillingApprovalRequest"];
+export type BillingCreateBillingApprovalRequestOutput = RouterOutputs["billing"]["createBillingApprovalRequest"];
+export type BillingCreateBillingApprovalRequestItem = ExtractItem<BillingCreateBillingApprovalRequestOutput>;
+
+export type BillingListBillingApprovalRequestsInput = RouterInputs["billing"]["listBillingApprovalRequests"];
+export type BillingListBillingApprovalRequestsOutput = RouterOutputs["billing"]["listBillingApprovalRequests"];
+export type BillingListBillingApprovalRequestsItem = ExtractItem<BillingListBillingApprovalRequestsOutput>;
+
+export type BillingDecideBillingApprovalRequestInput = RouterInputs["billing"]["decideBillingApprovalRequest"];
+export type BillingDecideBillingApprovalRequestOutput = RouterOutputs["billing"]["decideBillingApprovalRequest"];
+export type BillingDecideBillingApprovalRequestItem = ExtractItem<BillingDecideBillingApprovalRequestOutput>;
+
+export type BillingListSubscriptionTemplatesInput = RouterInputs["billing"]["listSubscriptionTemplates"];
+export type BillingListSubscriptionTemplatesOutput = RouterOutputs["billing"]["listSubscriptionTemplates"];
+export type BillingListSubscriptionTemplatesItem = ExtractItem<BillingListSubscriptionTemplatesOutput>;
+
+export type BillingListPublicSubscriptionTemplatesInput = RouterInputs["billing"]["listPublicSubscriptionTemplates"];
+export type BillingListPublicSubscriptionTemplatesOutput = RouterOutputs["billing"]["listPublicSubscriptionTemplates"];
+export type BillingListPublicSubscriptionTemplatesItem = ExtractItem<BillingListPublicSubscriptionTemplatesOutput>;
+
+export type BillingGetSubscriptionTemplateByIdInput = RouterInputs["billing"]["getSubscriptionTemplateById"];
+export type BillingGetSubscriptionTemplateByIdOutput = RouterOutputs["billing"]["getSubscriptionTemplateById"];
+export type BillingGetSubscriptionTemplateByIdItem = ExtractItem<BillingGetSubscriptionTemplateByIdOutput>;
+
+export type BillingCreateSubscriptionTemplateInput = RouterInputs["billing"]["createSubscriptionTemplate"];
+export type BillingCreateSubscriptionTemplateOutput = RouterOutputs["billing"]["createSubscriptionTemplate"];
+export type BillingCreateSubscriptionTemplateItem = ExtractItem<BillingCreateSubscriptionTemplateOutput>;
+
+export type BillingUpdateSubscriptionTemplateMetadataInput = RouterInputs["billing"]["updateSubscriptionTemplateMetadata"];
+export type BillingUpdateSubscriptionTemplateMetadataOutput = RouterOutputs["billing"]["updateSubscriptionTemplateMetadata"];
+export type BillingUpdateSubscriptionTemplateMetadataItem = ExtractItem<BillingUpdateSubscriptionTemplateMetadataOutput>;
+
+export type BillingCreateSubscriptionTemplateDraftInput = RouterInputs["billing"]["createSubscriptionTemplateDraft"];
+export type BillingCreateSubscriptionTemplateDraftOutput = RouterOutputs["billing"]["createSubscriptionTemplateDraft"];
+export type BillingCreateSubscriptionTemplateDraftItem = ExtractItem<BillingCreateSubscriptionTemplateDraftOutput>;
+
+export type BillingUpdateSubscriptionTemplateDraftInput = RouterInputs["billing"]["updateSubscriptionTemplateDraft"];
+export type BillingUpdateSubscriptionTemplateDraftOutput = RouterOutputs["billing"]["updateSubscriptionTemplateDraft"];
+export type BillingUpdateSubscriptionTemplateDraftItem = ExtractItem<BillingUpdateSubscriptionTemplateDraftOutput>;
+
+export type BillingDiscardSubscriptionTemplateDraftInput = RouterInputs["billing"]["discardSubscriptionTemplateDraft"];
+export type BillingDiscardSubscriptionTemplateDraftOutput = RouterOutputs["billing"]["discardSubscriptionTemplateDraft"];
+export type BillingDiscardSubscriptionTemplateDraftItem = ExtractItem<BillingDiscardSubscriptionTemplateDraftOutput>;
+
+export type BillingPublishSubscriptionTemplateVersionInput = RouterInputs["billing"]["publishSubscriptionTemplateVersion"];
+export type BillingPublishSubscriptionTemplateVersionOutput = RouterOutputs["billing"]["publishSubscriptionTemplateVersion"];
+export type BillingPublishSubscriptionTemplateVersionItem = ExtractItem<BillingPublishSubscriptionTemplateVersionOutput>;
+
+export type BillingSubscribeBillingAccountToTemplateInput = RouterInputs["billing"]["subscribeBillingAccountToTemplate"];
+export type BillingSubscribeBillingAccountToTemplateOutput = RouterOutputs["billing"]["subscribeBillingAccountToTemplate"];
+export type BillingSubscribeBillingAccountToTemplateItem = ExtractItem<BillingSubscribeBillingAccountToTemplateOutput>;
+
+export type BillingListSubscriptionTemplateSubscribersInput = RouterInputs["billing"]["listSubscriptionTemplateSubscribers"];
+export type BillingListSubscriptionTemplateSubscribersOutput = RouterOutputs["billing"]["listSubscriptionTemplateSubscribers"];
+export type BillingListSubscriptionTemplateSubscribersItem = ExtractItem<BillingListSubscriptionTemplateSubscribersOutput>;
+
+export type BillingCreateTemplateTransitionsInput = RouterInputs["billing"]["createTemplateTransitions"];
+export type BillingCreateTemplateTransitionsOutput = RouterOutputs["billing"]["createTemplateTransitions"];
+export type BillingCreateTemplateTransitionsItem = ExtractItem<BillingCreateTemplateTransitionsOutput>;
+
+export type BillingListBillingAccountTemplateTransitionsInput = RouterInputs["billing"]["listBillingAccountTemplateTransitions"];
+export type BillingListBillingAccountTemplateTransitionsOutput = RouterOutputs["billing"]["listBillingAccountTemplateTransitions"];
+export type BillingListBillingAccountTemplateTransitionsItem = ExtractItem<BillingListBillingAccountTemplateTransitionsOutput>;
+
+export type BillingRespondToTemplateTransitionInput = RouterInputs["billing"]["respondToTemplateTransition"];
+export type BillingRespondToTemplateTransitionOutput = RouterOutputs["billing"]["respondToTemplateTransition"];
+export type BillingRespondToTemplateTransitionItem = ExtractItem<BillingRespondToTemplateTransitionOutput>;
+
+export type BillingCancelTemplateTransitionInput = RouterInputs["billing"]["cancelTemplateTransition"];
+export type BillingCancelTemplateTransitionOutput = RouterOutputs["billing"]["cancelTemplateTransition"];
+export type BillingCancelTemplateTransitionItem = ExtractItem<BillingCancelTemplateTransitionOutput>;
+
+export type BillingExecuteDueTemplateTransitionsInput = RouterInputs["billing"]["executeDueTemplateTransitions"];
+export type BillingExecuteDueTemplateTransitionsOutput = RouterOutputs["billing"]["executeDueTemplateTransitions"];
+export type BillingExecuteDueTemplateTransitionsItem = ExtractItem<BillingExecuteDueTemplateTransitionsOutput>;
+
+export type BillingGetBillingAccountListingCoverageInput = RouterInputs["billing"]["getBillingAccountListingCoverage"];
+export type BillingGetBillingAccountListingCoverageOutput = RouterOutputs["billing"]["getBillingAccountListingCoverage"];
+export type BillingGetBillingAccountListingCoverageItem = ExtractItem<BillingGetBillingAccountListingCoverageOutput>;
+
+export type BillingUpdateBillingAccountLlmBudgetInput = RouterInputs["billing"]["updateBillingAccountLlmBudget"];
+export type BillingUpdateBillingAccountLlmBudgetOutput = RouterOutputs["billing"]["updateBillingAccountLlmBudget"];
+export type BillingUpdateBillingAccountLlmBudgetItem = ExtractItem<BillingUpdateBillingAccountLlmBudgetOutput>;
+
+export type BillingUpdateDoclingInstallationBudgetInput = RouterInputs["billing"]["updateDoclingInstallationBudget"];
+export type BillingUpdateDoclingInstallationBudgetOutput = RouterOutputs["billing"]["updateDoclingInstallationBudget"];
+export type BillingUpdateDoclingInstallationBudgetItem = ExtractItem<BillingUpdateDoclingInstallationBudgetOutput>;
+
+export type BillingUpdateVectorStoreInstallationBudgetInput = RouterInputs["billing"]["updateVectorStoreInstallationBudget"];
+export type BillingUpdateVectorStoreInstallationBudgetOutput = RouterOutputs["billing"]["updateVectorStoreInstallationBudget"];
+export type BillingUpdateVectorStoreInstallationBudgetItem = ExtractItem<BillingUpdateVectorStoreInstallationBudgetOutput>;
+
+export type BillingListBillingAccountAiInfraInput = RouterInputs["billing"]["listBillingAccountAiInfra"];
+export type BillingListBillingAccountAiInfraOutput = RouterOutputs["billing"]["listBillingAccountAiInfra"];
+export type BillingListBillingAccountAiInfraItem = ExtractItem<BillingListBillingAccountAiInfraOutput>;
+
+export type BillingListGrantableOrganizationsForSubscriptionInput = RouterInputs["billing"]["listGrantableOrganizationsForSubscription"];
+export type BillingListGrantableOrganizationsForSubscriptionOutput = RouterOutputs["billing"]["listGrantableOrganizationsForSubscription"];
+export type BillingListGrantableOrganizationsForSubscriptionItem = ExtractItem<BillingListGrantableOrganizationsForSubscriptionOutput>;
+
+export type BillingListSubscriptionInstallationsInput = RouterInputs["billing"]["listSubscriptionInstallations"];
+export type BillingListSubscriptionInstallationsOutput = RouterOutputs["billing"]["listSubscriptionInstallations"];
+export type BillingListSubscriptionInstallationsItem = ExtractItem<BillingListSubscriptionInstallationsOutput>;
+
+export type BillingGrantBillingAccountInfraAccessInput = RouterInputs["billing"]["grantBillingAccountInfraAccess"];
+export type BillingGrantBillingAccountInfraAccessOutput = RouterOutputs["billing"]["grantBillingAccountInfraAccess"];
+export type BillingGrantBillingAccountInfraAccessItem = ExtractItem<BillingGrantBillingAccountInfraAccessOutput>;
+
+export type BillingRevokeBillingAccountInfraAccessInput = RouterInputs["billing"]["revokeBillingAccountInfraAccess"];
+export type BillingRevokeBillingAccountInfraAccessOutput = RouterOutputs["billing"]["revokeBillingAccountInfraAccess"];
+export type BillingRevokeBillingAccountInfraAccessItem = ExtractItem<BillingRevokeBillingAccountInfraAccessOutput>;
+
+export type BillingPurchasePrepaidCreditsInput = RouterInputs["billing"]["purchasePrepaidCredits"];
+export type BillingPurchasePrepaidCreditsOutput = RouterOutputs["billing"]["purchasePrepaidCredits"];
+export type BillingPurchasePrepaidCreditsItem = ExtractItem<BillingPurchasePrepaidCreditsOutput>;
+
+export type BillingUpdatePrepaidSettingsInput = RouterInputs["billing"]["updatePrepaidSettings"];
+export type BillingUpdatePrepaidSettingsOutput = RouterOutputs["billing"]["updatePrepaidSettings"];
+export type BillingUpdatePrepaidSettingsItem = ExtractItem<BillingUpdatePrepaidSettingsOutput>;
+
+export type BillingGetPrepaidCreditSummaryInput = RouterInputs["billing"]["getPrepaidCreditSummary"];
+export type BillingGetPrepaidCreditSummaryOutput = RouterOutputs["billing"]["getPrepaidCreditSummary"];
+export type BillingGetPrepaidCreditSummaryItem = ExtractItem<BillingGetPrepaidCreditSummaryOutput>;
+
+export type BillingListCreditTransactionsInput = RouterInputs["billing"]["listCreditTransactions"];
+export type BillingListCreditTransactionsOutput = RouterOutputs["billing"]["listCreditTransactions"];
+export type BillingListCreditTransactionsItem = ExtractItem<BillingListCreditTransactionsOutput>;
+
+// ----------------------------------------------------------------------------
+// 📦 Router: platformAdmin
+// ----------------------------------------------------------------------------
+export type PlatformAdminGetSystemHealthInput = RouterInputs["platformAdmin"]["getSystemHealth"];
+export type PlatformAdminGetSystemHealthOutput = RouterOutputs["platformAdmin"]["getSystemHealth"];
+export type PlatformAdminGetSystemHealthItem = ExtractItem<PlatformAdminGetSystemHealthOutput>;
+
+export type PlatformAdminListFailedJobsInput = RouterInputs["platformAdmin"]["listFailedJobs"];
+export type PlatformAdminListFailedJobsOutput = RouterOutputs["platformAdmin"]["listFailedJobs"];
+export type PlatformAdminListFailedJobsItem = ExtractItem<PlatformAdminListFailedJobsOutput>;
+
+export type PlatformAdminListUsersInput = RouterInputs["platformAdmin"]["listUsers"];
+export type PlatformAdminListUsersOutput = RouterOutputs["platformAdmin"]["listUsers"];
+export type PlatformAdminListUsersItem = ExtractItem<PlatformAdminListUsersOutput>;
+
+export type PlatformAdminInspectUserAccessInput = RouterInputs["platformAdmin"]["inspectUserAccess"];
+export type PlatformAdminInspectUserAccessOutput = RouterOutputs["platformAdmin"]["inspectUserAccess"];
+export type PlatformAdminInspectUserAccessItem = ExtractItem<PlatformAdminInspectUserAccessOutput>;
+
+export type PlatformAdminListEnterprisesInput = RouterInputs["platformAdmin"]["listEnterprises"];
+export type PlatformAdminListEnterprisesOutput = RouterOutputs["platformAdmin"]["listEnterprises"];
+export type PlatformAdminListEnterprisesItem = ExtractItem<PlatformAdminListEnterprisesOutput>;
+
+export type PlatformAdminListOrganizationsInput = RouterInputs["platformAdmin"]["listOrganizations"];
+export type PlatformAdminListOrganizationsOutput = RouterOutputs["platformAdmin"]["listOrganizations"];
+export type PlatformAdminListOrganizationsItem = ExtractItem<PlatformAdminListOrganizationsOutput>;
+
+export type PlatformAdminListSitesInput = RouterInputs["platformAdmin"]["listSites"];
+export type PlatformAdminListSitesOutput = RouterOutputs["platformAdmin"]["listSites"];
+export type PlatformAdminListSitesItem = ExtractItem<PlatformAdminListSitesOutput>;
+
+export type PlatformAdminListBillingAccountsInput = RouterInputs["platformAdmin"]["listBillingAccounts"];
+export type PlatformAdminListBillingAccountsOutput = RouterOutputs["platformAdmin"]["listBillingAccounts"];
+export type PlatformAdminListBillingAccountsItem = ExtractItem<PlatformAdminListBillingAccountsOutput>;
+
+export type PlatformAdminListErrorLogsInput = RouterInputs["platformAdmin"]["listErrorLogs"];
+export type PlatformAdminListErrorLogsOutput = RouterOutputs["platformAdmin"]["listErrorLogs"];
+export type PlatformAdminListErrorLogsItem = ExtractItem<PlatformAdminListErrorLogsOutput>;
+
+export type PlatformAdminGetErrorLogByIdInput = RouterInputs["platformAdmin"]["getErrorLogById"];
+export type PlatformAdminGetErrorLogByIdOutput = RouterOutputs["platformAdmin"]["getErrorLogById"];
+export type PlatformAdminGetErrorLogByIdItem = ExtractItem<PlatformAdminGetErrorLogByIdOutput>;
+
+export type PlatformAdminPurgeExpiredErrorLogsInput = RouterInputs["platformAdmin"]["purgeExpiredErrorLogs"];
+export type PlatformAdminPurgeExpiredErrorLogsOutput = RouterOutputs["platformAdmin"]["purgeExpiredErrorLogs"];
+export type PlatformAdminPurgeExpiredErrorLogsItem = ExtractItem<PlatformAdminPurgeExpiredErrorLogsOutput>;
 

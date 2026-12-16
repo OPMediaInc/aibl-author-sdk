@@ -17,7 +17,7 @@ const mockClient = {
 const apiRegistry = new ApiRegistryService();
 const server = createAiblMcpServer({
   clientOrCaller: mockClient,
-  baseUrl: 'https://demo.aiblx.ai',
+  baseUrl: 'https://entries.imaibl.ai',
   serverName: 'aibl-author-test',
   serverVersion: '1.0.0',
   apiRegistry,
@@ -38,7 +38,7 @@ await Promise.all([
 const instructions = client.getInstructions();
 assert.ok(instructions, 'Instructions should be present');
 assert.ok(instructions.includes('Dual URL Standards'), 'Instructions must include Dual URL Standards');
-assert.ok(instructions.includes('https://demo.aiblx.ai'), 'Instructions must include base URL');
+assert.ok(instructions.includes('https://entries.imaibl.ai'), 'Instructions must include base URL');
 assert.ok(instructions.includes('API Route Cheat Sheet'), 'Instructions must include cheat sheet');
 
 // 2. Verify tools
@@ -89,7 +89,7 @@ const trpcCaller = testRouter.createCaller({});
 
 const callerServer = createAiblMcpServer({
   clientOrCaller: trpcCaller,
-  baseUrl: 'https://demo.aiblx.ai',
+  baseUrl: 'https://entries.imaibl.ai',
   openApiDoc: {
     openapi: '3.0.0',
     info: { title: 'Test API', version: '1.0.0' },
@@ -159,5 +159,64 @@ assert.strictEqual(callerMutateData.success, true);
 assert.strictEqual(callerMutateData.newName, 'new-logo.png');
 
 await callerClient.close();
+
+// 6. Test remote-public authMode instructions and UNAUTHORIZED upgrade guidance
+console.log('Testing remote-public authMode instructions and error guidance...');
+const unauthorizedClient = {
+  post: {
+    create: async () => {
+      const err: any = new Error('UNAUTHORIZED');
+      err.data = { code: 'UNAUTHORIZED' };
+      throw err;
+    },
+  },
+};
+
+const publicRemoteServer = createAiblMcpServer({
+  clientOrCaller: unauthorizedClient,
+  baseUrl: 'https://entries.aibl.seanwoodwardweb.com',
+  authMode: 'remote-public',
+  apiRegistry,
+});
+
+const [pubClientTransport, pubServerTransport] = InMemoryTransport.createLinkedPair();
+const pubClient = new Client({ name: 'public-remote-client', version: '1.0.0' }, { capabilities: {} });
+
+await Promise.all([
+  publicRemoteServer.connect(pubServerTransport),
+  pubClient.connect(pubClientTransport),
+]);
+
+const pubInstructions = pubClient.getInstructions();
+assert.ok(pubInstructions, 'Public remote instructions should be present');
+assert.ok(
+  pubInstructions.includes('https://entries.aibl.seanwoodwardweb.com/api/mcp'),
+  'Public remote instructions should point to /api/mcp'
+);
+assert.ok(
+  pubInstructions.includes('mcp-connector'),
+  'Public remote instructions should mention mcp-connector'
+);
+assert.ok(
+  !pubInstructions.includes('aibl auth'),
+  'Public remote instructions should not tell web users to run aibl auth'
+);
+
+const pubProtectedCall = await pubClient.callTool({
+  name: 'aibl_api_call',
+  arguments: { route: 'post.create', input: { title: 'Test' } },
+});
+assert.strictEqual(pubProtectedCall.isError, true, 'Protected route should return isError: true');
+const pubErrText = (pubProtectedCall.content as any)[0].text as string;
+assert.ok(
+  pubErrText.includes('https://entries.aibl.seanwoodwardweb.com/api/mcp'),
+  'Unauthorized error guidance should mention /api/mcp'
+);
+assert.ok(
+  pubErrText.includes('mcp-connector'),
+  'Unauthorized error guidance should mention mcp-connector'
+);
+
+await pubClient.close();
 
 console.log('✅ SDK createAiblMcpServer tests passed successfully!');

@@ -4,7 +4,7 @@ import {
   type HTTPHeaders,
 } from '@trpc/client';
 import superjson from 'superjson';
-import type { AppRouter } from '@aibl-author/api';
+import type { AppRouter } from './app-router';
 
 export interface AiblClientOptions {
   /**

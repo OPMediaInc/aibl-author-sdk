@@ -12,5 +12,5 @@ export {
 // Auto-generated API Contract Types (RouterInputs, RouterOutputs, granular procedure types)
 export * from './types';
 
-// Export root router type for advanced custom client usage
-export type { AppRouter } from '@aibl-author/api';
+// Export decoupled client root router type for advanced custom client usage
+export type { AppRouter } from './app-router';

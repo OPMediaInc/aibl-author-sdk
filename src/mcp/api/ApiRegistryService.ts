@@ -48,7 +48,7 @@ export class ApiRegistryService {
   private operationIdIndex = new Map<string, ApiEndpointMeta>();
   private isLoaded = false;
 
-  constructor(private logger?: ILogger, private initialDoc?: any) {
+  constructor(private logger?: ILogger | undefined, private initialDoc?: any) {
     if (this.initialDoc) {
       this.indexOpenApiDoc(this.initialDoc);
       this.isLoaded = true;

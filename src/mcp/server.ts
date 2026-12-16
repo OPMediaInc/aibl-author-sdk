@@ -13,6 +13,7 @@ export function createAiblMcpServer(options: CreateAiblMcpServerOptions): McpSer
     baseUrl,
     serverName = 'aibl-author',
     serverVersion = '1.0.0',
+    authMode = 'cli',
     logger,
   } = options;
 
@@ -21,7 +22,7 @@ export function createAiblMcpServer(options: CreateAiblMcpServerOptions): McpSer
   apiRegistry.load();
 
   const cleanBaseUrl = baseUrl ? baseUrl.replace(/\/+$/, '') : 'http://localhost:3000';
-  const instructions = buildMcpInstructions(apiRegistry, MCP_CHEAT_SHEET_MANIFEST, cleanBaseUrl);
+  const instructions = buildMcpInstructions(apiRegistry, MCP_CHEAT_SHEET_MANIFEST, cleanBaseUrl, authMode);
 
   const server = new McpServer(
     {
@@ -37,6 +38,7 @@ export function createAiblMcpServer(options: CreateAiblMcpServerOptions): McpSer
     client: clientOrCaller,
     baseUrl: cleanBaseUrl,
     apiRegistry,
+    authMode,
     logger,
     context: options.context,
   };

@@ -1,4 +1,5 @@
 import { ApiRegistryService } from '../api/ApiRegistryService';
+import type { McpAuthMode } from '../types';
 import type { CheatSheetSection } from './mcpCheatSheetManifest';
 
 /**
@@ -8,7 +9,8 @@ import type { CheatSheetSection } from './mcpCheatSheetManifest';
 export function buildMcpInstructions(
   apiRegistry: ApiRegistryService,
   manifest: CheatSheetSection[],
-  baseUrl: string
+  baseUrl: string,
+  authMode: McpAuthMode = 'cli'
 ): string {
   try {
     apiRegistry.load();
@@ -17,6 +19,12 @@ export function buildMcpInstructions(
   }
 
   const cleanBaseUrl = baseUrl ? baseUrl.replace(/\/+$/, '') : 'http://localhost:3000';
+
+  const authRuleByMode: Record<McpAuthMode, string> = {
+    'remote-public': `2. You are connected in Public Read-Only mode (no account required). Use Public Reader routes (e.g. \`organization.listPublic\`, \`site.listPublic\`, \`post.listPublic\`, \`post.getReaderData\`) to browse and read public content. When the user wants to publish, create drafts, comment, or manage content, guide them to sign in or create a free account at ${cleanBaseUrl} and connect the authenticated MCP endpoint at ${cleanBaseUrl}/api/mcp (OAuth Client ID: \`mcp-connector\` if prompted in advanced settings).`,
+    'remote-authenticated': `2. You are connected via an authenticated remote MCP session. Call \`iam.me\` first to inspect the signed-in user's organizations, cores, and permissions before authoring or managing content.`,
+    cli: `2. Check authentication first via \`iam.me\`. If unauthenticated (public/guest mode), use Public Reader routes and advise the user to run \`aibl auth\` in their terminal to log in.`,
+  };
 
   const lines: string[] = [
     `You are connected to the official AIBL Author platform MCP server.`,
@@ -36,7 +44,7 @@ export function buildMcpInstructions(
     ``,
     `### Operating Rules:`,
     `1. Never present raw database IDs (CUIDs/UUIDs) to the user when human-readable names, slugs, or links can be resolved.`,
-    `2. Check authentication first via \`iam.me\`. If unauthenticated (public/guest mode), use Public Reader routes and advise the user to run \`aibl auth\` in their terminal to log in.`,
+    authRuleByMode[authMode],
     `3. To invoke ANY procedure, call the \`aibl_api_call\` tool.`,
     `   - Example: \`aibl_api_call({ route: "<route_name>", input: { <params> } })\``,
     `   - For procedures with no required parameters (e.g. \`iam.me\`), omit the \`input\` argument.`,

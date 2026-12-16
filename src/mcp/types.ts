@@ -8,6 +8,8 @@ export interface ILogger {
   error?: (msg: string, ...args: any[]) => void;
 }
 
+export type McpAuthMode = 'cli' | 'remote-public' | 'remote-authenticated';
+
 export interface McpServerContext {
   /**
    * Either a tRPC client (CLI remote over HTTP) or an in-memory tRPC caller (Web SSE / server).
@@ -15,6 +17,7 @@ export interface McpServerContext {
   client: any;
   baseUrl: string;
   apiRegistry: any;
+  authMode?: McpAuthMode;
   logger?: ILogger;
   /**
    * Optional context metadata (e.g. CLI context config or server metadata).
@@ -37,6 +40,7 @@ export interface CreateAiblMcpServerOptions {
   openApiDoc?: any;
   allTools?: boolean;
   tools?: string;
+  authMode?: McpAuthMode;
   logger?: ILogger;
   context?: {
     url?: string;

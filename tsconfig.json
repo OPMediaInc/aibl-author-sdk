@@ -8,17 +8,13 @@
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
+    "declaration": true,
     "isolatedModules": true,
+    "isolatedDeclarations": true,
     "verbatimModuleSyntax": true,
     "noUncheckedIndexedAccess": true,
-    "noEmit": true,
-    "baseUrl": ".",
-    "paths": {
-      "@aibl-author/api": ["../api/src/router/root.ts"],
-      "@aibl-author/*": ["../*/src/index.ts"],
-      "@shared/*": ["../../@shared/*/src/index.ts"]
-    }
+    "noEmit": true
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["node_modules", "dist"]
+  "exclude": ["node_modules", "dist", "src/app-router.equivalence.test.ts"]
 }

@@ -116,8 +116,14 @@ export function registerApiCallTool(server: McpServer, ctx: McpServerContext): v
           error?.shape?.data?.httpStatus === 401 ||
           errorMessage.toLowerCase().includes('unauthorized');
 
+        const authMode = ctx.authMode ?? 'cli';
+        const unauthorizedMessageByMode = {
+          'remote-public': `\n\n[Actionable Guidance for AI]:\nThis endpoint requires authentication (HTTP 401 UNAUTHORIZED). You are connected to the public read-only MCP endpoint (${ctx.baseUrl}/api/mcp/public). Walk the user through creating a free account or signing in at ${ctx.baseUrl}, then connecting the authenticated MCP endpoint at ${ctx.baseUrl}/api/mcp (OAuth Client ID: \`mcp-connector\` if prompted in advanced settings) so you can perform write and authoring actions on their behalf.`,
+          'remote-authenticated': `\n\n[Actionable Guidance for AI]:\nThis endpoint rejected the current credentials (HTTP 401 UNAUTHORIZED). Advise the user to reconnect or re-authorize the ${ctx.baseUrl}/api/mcp connector in their AI client settings.`,
+          cli: `\n\n[Actionable Guidance for AI]:\nThis endpoint requires authentication (HTTP 401 UNAUTHORIZED). You are currently in public/unauthenticated guest mode. Please inform the user that they must log in using \`aibl auth\` in their terminal to execute protected actions.`,
+        };
         const unauthorizedGuidance = isUnauthorized
-          ? `\n\n[Actionable Guidance for AI]:\nThis endpoint requires authentication (HTTP 401 UNAUTHORIZED). You are currently in public/unauthenticated guest mode. Please inform the user that they must log in using \`aibl auth\` in their terminal to execute protected actions.`
+          ? unauthorizedMessageByMode[authMode]
           : '';
 
         return {
