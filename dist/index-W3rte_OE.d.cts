@@ -3881,7 +3881,7 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
           providerConfigId: string;
           billingAccountId: string;
           installedByUserId: string;
-          memberUsageScope: "ORG_MEMBERS_ANYWHERE" | "ORG_CONTEXT_ONLY" | "OWNER_ONLY";
+          memberUsageScope: "ORG_MEMBERS_ANYWHERE" | "ENTERPRISE_MEMBERS_ANYWHERE" | "ORG_CONTEXT_ONLY" | "OWNER_ONLY";
           isActive: boolean;
           isDeleted: boolean;
           installedOnOrganizationId?: string | null | undefined;
@@ -3941,7 +3941,7 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
             isSelfHosted?: boolean | undefined;
             maxBudgetUsd?: number | null | undefined;
             budgetDuration?: string | null | undefined;
-            memberUsageScope?: "ORG_MEMBERS_ANYWHERE" | "ORG_CONTEXT_ONLY" | "OWNER_ONLY" | undefined;
+            memberUsageScope?: "ORG_MEMBERS_ANYWHERE" | "ENTERPRISE_MEMBERS_ANYWHERE" | "ORG_CONTEXT_ONLY" | "OWNER_ONLY" | undefined;
             maxBudgetPerUserUsd?: number | null | undefined;
             memberPolicyCount?: number | undefined;
             currentSpendUsd?: number | null | undefined;
@@ -4068,13 +4068,13 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
       updateInstallationWorkspaceAccess: TRPCMutationProcedure<{
         input: {
           installationId: string;
-          memberUsageScope: "ORG_MEMBERS_ANYWHERE" | "ORG_CONTEXT_ONLY" | "OWNER_ONLY";
+          memberUsageScope: "ORG_MEMBERS_ANYWHERE" | "ENTERPRISE_MEMBERS_ANYWHERE" | "ORG_CONTEXT_ONLY" | "OWNER_ONLY";
           maxBudgetPerUserUsd?: number | null | undefined;
           budgetDuration?: "1d" | "7d" | "30d" | null | undefined;
         };
         output: {
           id: string;
-          memberUsageScope: "ORG_MEMBERS_ANYWHERE" | "ORG_CONTEXT_ONLY" | "OWNER_ONLY";
+          memberUsageScope: "ORG_MEMBERS_ANYWHERE" | "ENTERPRISE_MEMBERS_ANYWHERE" | "ORG_CONTEXT_ONLY" | "OWNER_ONLY";
           maxBudgetPerUserUsd: number | null;
           budgetDuration: string | null;
         };
@@ -4102,7 +4102,7 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
           isActive: boolean;
           maxBudgetUsd: number | null;
           budgetDuration: string | null;
-          memberUsageScope: "ORG_MEMBERS_ANYWHERE" | "ORG_CONTEXT_ONLY" | "OWNER_ONLY";
+          memberUsageScope: "ORG_MEMBERS_ANYWHERE" | "ENTERPRISE_MEMBERS_ANYWHERE" | "ORG_CONTEXT_ONLY" | "OWNER_ONLY";
           maxBudgetPerUserUsd: number | null;
           currentSpendUsd: number;
           remainingBudgetUsd: number | null;
@@ -4123,6 +4123,7 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
             canViewBillingAccount: boolean;
           };
           createdAt: string;
+          isEnterprisePrimary?: boolean | undefined;
         };
         meta: ClientProcedureMeta;
       }>;
@@ -11200,6 +11201,8 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
               enterpriseWorkflowPolicy: "ALLOW_ORG_OVERRIDE" | "ENFORCE_ENTERPRISE_WORKFLOW";
               optOutPlatformDefaultInstalls: boolean;
               allowExternalPersonalAccountLink: boolean;
+              autoCreateEnterpriseShadowOrg: boolean;
+              autoCreatePlatformShadowOrg: boolean;
               allowChildGoogleAnalytics: boolean;
               billingAccountId?: string | null | undefined;
               ssoDomain?: string | null | undefined;
@@ -11899,6 +11902,8 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
                   enterpriseWorkflowPolicy: "ALLOW_ORG_OVERRIDE" | "ENFORCE_ENTERPRISE_WORKFLOW";
                   optOutPlatformDefaultInstalls: boolean;
                   allowExternalPersonalAccountLink: boolean;
+                  autoCreateEnterpriseShadowOrg: boolean;
+                  autoCreatePlatformShadowOrg: boolean;
                   allowChildGoogleAnalytics: boolean;
                   billingAccountId?: string | null | undefined;
                   ssoDomain?: string | null | undefined;
@@ -12613,6 +12618,8 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
                   enterpriseWorkflowPolicy: "ALLOW_ORG_OVERRIDE" | "ENFORCE_ENTERPRISE_WORKFLOW";
                   optOutPlatformDefaultInstalls: boolean;
                   allowExternalPersonalAccountLink: boolean;
+                  autoCreateEnterpriseShadowOrg: boolean;
+                  autoCreatePlatformShadowOrg: boolean;
                   allowChildGoogleAnalytics: boolean;
                   billingAccountId?: string | null | undefined;
                   ssoDomain?: string | null | undefined;
@@ -12839,6 +12846,8 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
                 enterpriseWorkflowPolicy: "ALLOW_ORG_OVERRIDE" | "ENFORCE_ENTERPRISE_WORKFLOW";
                 optOutPlatformDefaultInstalls: boolean;
                 allowExternalPersonalAccountLink: boolean;
+                autoCreateEnterpriseShadowOrg: boolean;
+                autoCreatePlatformShadowOrg: boolean;
                 allowChildGoogleAnalytics: boolean;
                 billingAccountId?: string | null | undefined;
                 ssoDomain?: string | null | undefined;
@@ -13538,6 +13547,8 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
                     enterpriseWorkflowPolicy: "ALLOW_ORG_OVERRIDE" | "ENFORCE_ENTERPRISE_WORKFLOW";
                     optOutPlatformDefaultInstalls: boolean;
                     allowExternalPersonalAccountLink: boolean;
+                    autoCreateEnterpriseShadowOrg: boolean;
+                    autoCreatePlatformShadowOrg: boolean;
                     allowChildGoogleAnalytics: boolean;
                     billingAccountId?: string | null | undefined;
                     ssoDomain?: string | null | undefined;
@@ -16410,6 +16421,8 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
         optOutPlatformDefaultInstalls?: boolean | undefined;
         autoCreateMemberStarterCore?: boolean | null | undefined;
         allowExternalPersonalAccountLink?: boolean | undefined;
+        autoCreateEnterpriseShadowOrg?: boolean | undefined;
+        autoCreatePlatformShadowOrg?: boolean | undefined;
         notificationEmailPolicy?: "ALLOW_ANY" | "REQUIRE_ENTERPRISE_DOMAIN" | "ENFORCE_SSO_EMAIL" | undefined;
         billingAccountId?: string | null | undefined;
         gaTag?: string | null | undefined;
@@ -16423,6 +16436,8 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
         optOutPlatformDefaultInstalls: boolean;
         autoCreateMemberStarterCore: boolean | null;
         allowExternalPersonalAccountLink: boolean;
+        autoCreateEnterpriseShadowOrg: boolean;
+        autoCreatePlatformShadowOrg: boolean;
         gaTag: string | null;
         allowChildGoogleAnalytics: boolean;
         organizationCount: number;
@@ -16449,6 +16464,8 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
         optOutPlatformDefaultInstalls: boolean;
         autoCreateMemberStarterCore: boolean | null;
         allowExternalPersonalAccountLink: boolean;
+        autoCreateEnterpriseShadowOrg: boolean;
+        autoCreatePlatformShadowOrg: boolean;
         gaTag: string | null;
         allowChildGoogleAnalytics: boolean;
         organizationCount: number;
@@ -16486,6 +16503,8 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
         optOutPlatformDefaultInstalls?: boolean | undefined;
         autoCreateMemberStarterCore?: boolean | null | undefined;
         allowExternalPersonalAccountLink?: boolean | undefined;
+        autoCreateEnterpriseShadowOrg?: boolean | undefined;
+        autoCreatePlatformShadowOrg?: boolean | undefined;
         notificationEmailPolicy?: "ALLOW_ANY" | "REQUIRE_ENTERPRISE_DOMAIN" | "ENFORCE_SSO_EMAIL" | undefined;
         billingAccountId?: string | null | undefined;
         gaTag?: string | null | undefined;
@@ -16499,6 +16518,8 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
         optOutPlatformDefaultInstalls: boolean;
         autoCreateMemberStarterCore: boolean | null;
         allowExternalPersonalAccountLink: boolean;
+        autoCreateEnterpriseShadowOrg: boolean;
+        autoCreatePlatformShadowOrg: boolean;
         gaTag: string | null;
         allowChildGoogleAnalytics: boolean;
         organizationCount: number;
@@ -16528,6 +16549,8 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
           optOutPlatformDefaultInstalls: boolean;
           autoCreateMemberStarterCore: boolean | null;
           allowExternalPersonalAccountLink: boolean;
+          autoCreateEnterpriseShadowOrg: boolean;
+          autoCreatePlatformShadowOrg: boolean;
           gaTag: string | null;
           allowChildGoogleAnalytics: boolean;
           organizationCount: number;
@@ -21377,7 +21400,7 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
           budgetDuration: string | null;
           createdAt: string;
           isSelfHosted?: boolean | undefined;
-          memberUsageScope?: "ORG_MEMBERS_ANYWHERE" | "ORG_CONTEXT_ONLY" | "OWNER_ONLY" | undefined;
+          memberUsageScope?: "ORG_MEMBERS_ANYWHERE" | "ENTERPRISE_MEMBERS_ANYWHERE" | "ORG_CONTEXT_ONLY" | "OWNER_ONLY" | undefined;
           maxBudgetPerUserUsd?: number | null | undefined;
           memberPolicyCount?: number | undefined;
           currentSpendUsd?: number | null | undefined;
@@ -21432,7 +21455,7 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
         workspaceType?: "ALL" | "PERSONAL" | "TEAM" | undefined;
         status?: "ACTIVE" | "SUSPENDED" | undefined;
         capStatus?: "ALL" | "CAPPED" | "UNCAPPED" | undefined;
-        memberUsageScope?: "ORG_MEMBERS_ANYWHERE" | "ORG_CONTEXT_ONLY" | "OWNER_ONLY" | undefined;
+        memberUsageScope?: "ORG_MEMBERS_ANYWHERE" | "ENTERPRISE_MEMBERS_ANYWHERE" | "ORG_CONTEXT_ONLY" | "OWNER_ONLY" | undefined;
         sortBy?: "organizationName" | "createdAt" | "maxBudgetUsd" | undefined;
         sortOrder?: "asc" | "desc" | undefined;
       };
@@ -21473,7 +21496,7 @@ type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
             budgetDuration: string | null;
             createdAt: string;
             isSelfHosted?: boolean | undefined;
-            memberUsageScope?: "ORG_MEMBERS_ANYWHERE" | "ORG_CONTEXT_ONLY" | "OWNER_ONLY" | undefined;
+            memberUsageScope?: "ORG_MEMBERS_ANYWHERE" | "ENTERPRISE_MEMBERS_ANYWHERE" | "ORG_CONTEXT_ONLY" | "OWNER_ONLY" | undefined;
             maxBudgetPerUserUsd?: number | null | undefined;
             memberPolicyCount?: number | undefined;
             currentSpendUsd?: number | null | undefined;

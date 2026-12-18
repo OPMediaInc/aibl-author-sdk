@@ -1,4 +1,4 @@
-import { rw as AppRouter } from "../index-C4ABiTIJ.js";
+import { rw as AppRouter } from "../index-D33G8qnY.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 export interface ILogger {

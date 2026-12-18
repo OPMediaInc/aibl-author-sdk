@@ -3,7 +3,7 @@
   "info": {
     "title": "AIBL Author Platform REST API",
     "description": "OpenAPI v3 compliant REST API automatically generated from AIBL Author tRPC routes.",
-    "version": "1.0.5"
+    "version": "1.0.6"
   },
   "servers": [
     {
@@ -30169,6 +30169,7 @@
                       "type": "string",
                       "enum": [
                         "ORG_MEMBERS_ANYWHERE",
+                        "ENTERPRISE_MEMBERS_ANYWHERE",
                         "ORG_CONTEXT_ONLY",
                         "OWNER_ONLY"
                       ]
@@ -30565,6 +30566,7 @@
                             "type": "string",
                             "enum": [
                               "ORG_MEMBERS_ANYWHERE",
+                              "ENTERPRISE_MEMBERS_ANYWHERE",
                               "ORG_CONTEXT_ONLY",
                               "OWNER_ONLY"
                             ]
@@ -31723,6 +31725,7 @@
                     "type": "string",
                     "enum": [
                       "ORG_MEMBERS_ANYWHERE",
+                      "ENTERPRISE_MEMBERS_ANYWHERE",
                       "ORG_CONTEXT_ONLY",
                       "OWNER_ONLY"
                     ]
@@ -31776,6 +31779,7 @@
                       "type": "string",
                       "enum": [
                         "ORG_MEMBERS_ANYWHERE",
+                        "ENTERPRISE_MEMBERS_ANYWHERE",
                         "ORG_CONTEXT_ONLY",
                         "OWNER_ONLY"
                       ]
@@ -31962,6 +31966,9 @@
                     "hasEnterprise": {
                       "type": "boolean"
                     },
+                    "isEnterprisePrimary": {
+                      "type": "boolean"
+                    },
                     "billingAccountId": {
                       "type": "string"
                     },
@@ -31998,6 +32005,7 @@
                       "type": "string",
                       "enum": [
                         "ORG_MEMBERS_ANYWHERE",
+                        "ENTERPRISE_MEMBERS_ANYWHERE",
                         "ORG_CONTEXT_ONLY",
                         "OWNER_ONLY"
                       ]
@@ -88540,6 +88548,13 @@
                                           "allowExternalPersonalAccountLink": {
                                             "type": "boolean"
                                           },
+                                          "autoCreateEnterpriseShadowOrg": {
+                                            "default": true,
+                                            "type": "boolean"
+                                          },
+                                          "autoCreatePlatformShadowOrg": {
+                                            "type": "boolean"
+                                          },
                                           "gaTag": {
                                             "anyOf": [
                                               {
@@ -88565,6 +88580,8 @@
                                           "enterpriseWorkflowPolicy",
                                           "optOutPlatformDefaultInstalls",
                                           "allowExternalPersonalAccountLink",
+                                          "autoCreateEnterpriseShadowOrg",
+                                          "autoCreatePlatformShadowOrg",
                                           "allowChildGoogleAnalytics"
                                         ],
                                         "additionalProperties": false
@@ -94048,6 +94065,13 @@
                                                           "allowExternalPersonalAccountLink": {
                                                             "type": "boolean"
                                                           },
+                                                          "autoCreateEnterpriseShadowOrg": {
+                                                            "default": true,
+                                                            "type": "boolean"
+                                                          },
+                                                          "autoCreatePlatformShadowOrg": {
+                                                            "type": "boolean"
+                                                          },
                                                           "gaTag": {
                                                             "anyOf": [
                                                               {
@@ -94073,6 +94097,8 @@
                                                           "enterpriseWorkflowPolicy",
                                                           "optOutPlatformDefaultInstalls",
                                                           "allowExternalPersonalAccountLink",
+                                                          "autoCreateEnterpriseShadowOrg",
+                                                          "autoCreatePlatformShadowOrg",
                                                           "allowChildGoogleAnalytics"
                                                         ],
                                                         "additionalProperties": false
@@ -99652,6 +99678,13 @@
                                                       "allowExternalPersonalAccountLink": {
                                                         "type": "boolean"
                                                       },
+                                                      "autoCreateEnterpriseShadowOrg": {
+                                                        "default": true,
+                                                        "type": "boolean"
+                                                      },
+                                                      "autoCreatePlatformShadowOrg": {
+                                                        "type": "boolean"
+                                                      },
                                                       "gaTag": {
                                                         "anyOf": [
                                                           {
@@ -99677,6 +99710,8 @@
                                                       "enterpriseWorkflowPolicy",
                                                       "optOutPlatformDefaultInstalls",
                                                       "allowExternalPersonalAccountLink",
+                                                      "autoCreateEnterpriseShadowOrg",
+                                                      "autoCreatePlatformShadowOrg",
                                                       "allowChildGoogleAnalytics"
                                                     ],
                                                     "additionalProperties": false
@@ -101517,6 +101552,13 @@
                                               "allowExternalPersonalAccountLink": {
                                                 "type": "boolean"
                                               },
+                                              "autoCreateEnterpriseShadowOrg": {
+                                                "default": true,
+                                                "type": "boolean"
+                                              },
+                                              "autoCreatePlatformShadowOrg": {
+                                                "type": "boolean"
+                                              },
                                               "gaTag": {
                                                 "anyOf": [
                                                   {
@@ -101542,6 +101584,8 @@
                                               "enterpriseWorkflowPolicy",
                                               "optOutPlatformDefaultInstalls",
                                               "allowExternalPersonalAccountLink",
+                                              "autoCreateEnterpriseShadowOrg",
+                                              "autoCreatePlatformShadowOrg",
                                               "allowChildGoogleAnalytics"
                                             ],
                                             "additionalProperties": false
@@ -107025,6 +107069,13 @@
                                                               "allowExternalPersonalAccountLink": {
                                                                 "type": "boolean"
                                                               },
+                                                              "autoCreateEnterpriseShadowOrg": {
+                                                                "default": true,
+                                                                "type": "boolean"
+                                                              },
+                                                              "autoCreatePlatformShadowOrg": {
+                                                                "type": "boolean"
+                                                              },
                                                               "gaTag": {
                                                                 "anyOf": [
                                                                   {
@@ -107050,6 +107101,8 @@
                                                               "enterpriseWorkflowPolicy",
                                                               "optOutPlatformDefaultInstalls",
                                                               "allowExternalPersonalAccountLink",
+                                                              "autoCreateEnterpriseShadowOrg",
+                                                              "autoCreatePlatformShadowOrg",
                                                               "allowChildGoogleAnalytics"
                                                             ],
                                                             "additionalProperties": false
@@ -130675,6 +130728,12 @@
                   "allowExternalPersonalAccountLink": {
                     "type": "boolean"
                   },
+                  "autoCreateEnterpriseShadowOrg": {
+                    "type": "boolean"
+                  },
+                  "autoCreatePlatformShadowOrg": {
+                    "type": "boolean"
+                  },
                   "notificationEmailPolicy": {
                     "type": "string",
                     "enum": [
@@ -130800,6 +130859,14 @@
                       "default": false,
                       "type": "boolean"
                     },
+                    "autoCreateEnterpriseShadowOrg": {
+                      "default": true,
+                      "type": "boolean"
+                    },
+                    "autoCreatePlatformShadowOrg": {
+                      "default": false,
+                      "type": "boolean"
+                    },
                     "gaTag": {
                       "default": null,
                       "anyOf": [
@@ -130868,6 +130935,8 @@
                     "optOutPlatformDefaultInstalls",
                     "autoCreateMemberStarterCore",
                     "allowExternalPersonalAccountLink",
+                    "autoCreateEnterpriseShadowOrg",
+                    "autoCreatePlatformShadowOrg",
                     "gaTag",
                     "allowChildGoogleAnalytics",
                     "organizationCount",
@@ -131021,6 +131090,14 @@
                       "default": false,
                       "type": "boolean"
                     },
+                    "autoCreateEnterpriseShadowOrg": {
+                      "default": true,
+                      "type": "boolean"
+                    },
+                    "autoCreatePlatformShadowOrg": {
+                      "default": false,
+                      "type": "boolean"
+                    },
                     "gaTag": {
                       "default": null,
                       "anyOf": [
@@ -131089,6 +131166,8 @@
                     "optOutPlatformDefaultInstalls",
                     "autoCreateMemberStarterCore",
                     "allowExternalPersonalAccountLink",
+                    "autoCreateEnterpriseShadowOrg",
+                    "autoCreatePlatformShadowOrg",
                     "gaTag",
                     "allowChildGoogleAnalytics",
                     "organizationCount",
@@ -131352,6 +131431,12 @@
                   "allowExternalPersonalAccountLink": {
                     "type": "boolean"
                   },
+                  "autoCreateEnterpriseShadowOrg": {
+                    "type": "boolean"
+                  },
+                  "autoCreatePlatformShadowOrg": {
+                    "type": "boolean"
+                  },
                   "notificationEmailPolicy": {
                     "type": "string",
                     "enum": [
@@ -131477,6 +131562,14 @@
                       "default": false,
                       "type": "boolean"
                     },
+                    "autoCreateEnterpriseShadowOrg": {
+                      "default": true,
+                      "type": "boolean"
+                    },
+                    "autoCreatePlatformShadowOrg": {
+                      "default": false,
+                      "type": "boolean"
+                    },
                     "gaTag": {
                       "default": null,
                       "anyOf": [
@@ -131545,6 +131638,8 @@
                     "optOutPlatformDefaultInstalls",
                     "autoCreateMemberStarterCore",
                     "allowExternalPersonalAccountLink",
+                    "autoCreateEnterpriseShadowOrg",
+                    "autoCreatePlatformShadowOrg",
                     "gaTag",
                     "allowChildGoogleAnalytics",
                     "organizationCount",
@@ -131721,6 +131816,14 @@
                             "default": false,
                             "type": "boolean"
                           },
+                          "autoCreateEnterpriseShadowOrg": {
+                            "default": true,
+                            "type": "boolean"
+                          },
+                          "autoCreatePlatformShadowOrg": {
+                            "default": false,
+                            "type": "boolean"
+                          },
                           "gaTag": {
                             "default": null,
                             "anyOf": [
@@ -131789,6 +131892,8 @@
                           "optOutPlatformDefaultInstalls",
                           "autoCreateMemberStarterCore",
                           "allowExternalPersonalAccountLink",
+                          "autoCreateEnterpriseShadowOrg",
+                          "autoCreatePlatformShadowOrg",
                           "gaTag",
                           "allowChildGoogleAnalytics",
                           "organizationCount",
@@ -171897,6 +172002,7 @@
                             "type": "string",
                             "enum": [
                               "ORG_MEMBERS_ANYWHERE",
+                              "ENTERPRISE_MEMBERS_ANYWHERE",
                               "ORG_CONTEXT_ONLY",
                               "OWNER_ONLY"
                             ]
@@ -172443,6 +172549,7 @@
               "type": "string",
               "enum": [
                 "ORG_MEMBERS_ANYWHERE",
+                "ENTERPRISE_MEMBERS_ANYWHERE",
                 "ORG_CONTEXT_ONLY",
                 "OWNER_ONLY"
               ]
@@ -172679,6 +172786,7 @@
                                 "type": "string",
                                 "enum": [
                                   "ORG_MEMBERS_ANYWHERE",
+                                  "ENTERPRISE_MEMBERS_ANYWHERE",
                                   "ORG_CONTEXT_ONLY",
                                   "OWNER_ONLY"
                                 ]
