@@ -3,7 +3,7 @@
   "info": {
     "title": "AIBL Author Platform REST API",
     "description": "OpenAPI v3 compliant REST API automatically generated from AIBL Author tRPC routes.",
-    "version": "1.0.6"
+    "version": "1.0.7"
   },
   "servers": [
     {
@@ -72023,10 +72023,10 @@
         }
       }
     },
-    "/media/upload": {
+    "/media/import-url": {
       "post": {
-        "operationId": "media-uploadAsset",
-        "summary": "Upload a media asset",
+        "operationId": "media-importFromUrl",
+        "summary": "Import a media asset from a remote URL",
         "tags": [
           "Media"
         ],
@@ -72044,8 +72044,406 @@
                 "type": "object",
                 "properties": {
                   "orgSlugOrId": {
-                    "description": "Organization slug or ID",
-                    "type": "string"
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Organization slug or ID"
+                  },
+                  "coreSlugOrId": {
+                    "description": "Core / site slug or ID",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "postSlugOrId": {
+                    "description": "Post slug or ID",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "urlInput": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "Remote media URL to import (YouTube, Vimeo, webpage, image, or document)"
+                  },
+                  "filename": {
+                    "description": "Optional display filename override",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "scope": {
+                    "default": "POST",
+                    "description": "Asset visibility scope",
+                    "type": "string",
+                    "enum": [
+                      "ORGANIZATION",
+                      "SITE",
+                      "POST",
+                      "DISCUSSION"
+                    ]
+                  },
+                  "altText": {
+                    "description": "Optional manual alt text",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "transcript": {
+                    "description": "Optional manual transcript or markdown",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "submitForReview": {
+                    "default": true,
+                    "description": "Submit created draft for editorial review when applicable",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "orgSlugOrId",
+                  "urlInput"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+                    },
+                    "organizationId": {
+                      "type": "string"
+                    },
+                    "siteId": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "postId": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "uploaderSiteMemberId": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "uploaderUserId": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "uploaderOrgMemberId": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "isDeleted": {
+                      "type": "boolean"
+                    },
+                    "discussionId": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "discussionPostId": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "filename": {
+                      "type": "string"
+                    },
+                    "scope": {
+                      "default": "POST",
+                      "type": "string",
+                      "enum": [
+                        "ORGANIZATION",
+                        "SITE",
+                        "POST",
+                        "DISCUSSION"
+                      ]
+                    },
+                    "requireAuth": {
+                      "type": "boolean"
+                    },
+                    "publishedVersionId": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "currentDraftId": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "firstPublishedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "nextScheduledDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "mimeType": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "sizeBytes": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "altText": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "transcript": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "processingStatus": {
+                      "default": "NONE",
+                      "type": "string",
+                      "enum": [
+                        "NONE",
+                        "PROCESSING",
+                        "COMPLETED",
+                        "CANCELLED",
+                        "FAILED"
+                      ]
+                    },
+                    "processingProgress": {
+                      "anyOf": [
+                        {},
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "processingCancelRequested": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "createdAt",
+                    "updatedAt",
+                    "organizationId",
+                    "isDeleted",
+                    "filename",
+                    "scope",
+                    "requireAuth",
+                    "processingStatus",
+                    "processingCancelRequested"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/media/update-metadata": {
+      "post": {
+        "operationId": "media-updateMetadata",
+        "summary": "Update metadata (alt text, transcript, filename, scope) for an existing media asset",
+        "tags": [
+          "Media"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "assetId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Media asset ID to update"
+                  },
+                  "orgSlugOrId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Organization slug or ID"
                   },
                   "coreSlugOrId": {
                     "description": "Core / site slug or ID",
@@ -72070,22 +72468,12 @@
                     ]
                   },
                   "filename": {
+                    "description": "Updated display filename",
                     "type": "string",
                     "minLength": 1
                   },
-                  "mimeType": {
-                    "type": "string"
-                  },
-                  "sizeBytes": {
-                    "type": "integer",
-                    "exclusiveMinimum": 0,
-                    "maximum": 9007199254740991
-                  },
-                  "base64Data": {
-                    "type": "string"
-                  },
                   "scope": {
-                    "default": "POST",
+                    "description": "Updated asset visibility scope",
                     "type": "string",
                     "enum": [
                       "ORGANIZATION",
@@ -72094,33 +72482,8 @@
                       "DISCUSSION"
                     ]
                   },
-                  "assetId": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "discussionPostId": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "skipOrgMembershipCheck": {
-                    "type": "boolean"
-                  },
-                  "uploaderUserId": {
-                    "type": "string"
-                  },
                   "altText": {
+                    "description": "Manual alt text override",
                     "anyOf": [
                       {
                         "type": "string"
@@ -72131,33 +72494,7 @@
                     ]
                   },
                   "transcript": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "urlInput": {
-                    "type": "string",
-                    "format": "uri"
-                  },
-                  "organizationId": {
-                    "type": "string"
-                  },
-                  "siteId": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "postId": {
+                    "description": "Manual transcript or markdown override",
                     "anyOf": [
                       {
                         "type": "string"
@@ -72168,10 +72505,15 @@
                     ]
                   },
                   "submitForReview": {
-                    "default": true,
+                    "default": false,
+                    "description": "Submit new draft version for editorial review when applicable",
                     "type": "boolean"
                   }
-                }
+                },
+                "required": [
+                  "assetId",
+                  "orgSlugOrId"
+                ]
               }
             }
           }

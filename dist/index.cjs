@@ -41,6 +41,48 @@ function createAiblClient(options) {
 		}
 	})] });
 }
+// src/upload.ts
+/**
+* Uploads a local/binary media file to the AIBL Author instance via multipart `POST /api/media/upload`.
+*/
+async function uploadMedia(options) {
+	const uploadUrl = `${options.baseUrl.replace(/\/+$/, "").replace(/\/api\/trpc$/, "")}/api/media/upload`;
+	const formData = new FormData();
+	const fileBlob = options.file instanceof Blob ? options.file : new Blob([new Uint8Array(options.file)], { type: options.mimeType || "application/octet-stream" });
+	formData.append("file", fileBlob, options.filename);
+	formData.append("orgSlugOrId", options.orgSlugOrId);
+	formData.append("filename", options.filename);
+	if (options.coreSlugOrId !== void 0) formData.append("coreSlugOrId", options.coreSlugOrId);
+	if (options.postSlugOrId !== void 0) formData.append("postSlugOrId", options.postSlugOrId);
+	if (options.scope !== void 0) formData.append("scope", options.scope);
+	if (options.assetId !== void 0) formData.append("assetId", options.assetId);
+	if (options.altText !== void 0) formData.append("altText", options.altText);
+	if (options.transcript !== void 0) formData.append("transcript", options.transcript);
+	if (options.submitForReview !== void 0) formData.append("submitForReview", String(options.submitForReview));
+	const headers = { ...options.headers || {} };
+	if (options.getAccessToken) {
+		const token = await options.getAccessToken();
+		if (token) headers["Authorization"] = `Bearer ${token}`;
+	}
+	const response = await (options.fetch ?? fetch)(uploadUrl, {
+		method: "POST",
+		headers,
+		body: formData
+	});
+	if (!response.ok) {
+		let errorMessage = `Upload failed with status ${response.status}`;
+		try {
+			const errorBody = await response.json();
+			if (errorBody?.error || errorBody?.message) errorMessage = errorBody.error || errorBody.message || errorMessage;
+		} catch {
+			const text = await response.text().catch(() => "");
+			if (text) errorMessage = `${errorMessage}: ${text}`;
+		}
+		throw new Error(errorMessage);
+	}
+	return await response.json();
+}
 exports.createAiblClient = createAiblClient;
+exports.uploadMedia = uploadMedia;
 
 //# sourceMappingURL=index.cjs.map

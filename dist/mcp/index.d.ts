@@ -1,4 +1,4 @@
-import { rw as AppRouter } from "../index-D33G8qnY.js";
+import { lw as AppRouter } from "../index-CTWYxmGb.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 export interface ILogger {
@@ -97,6 +97,11 @@ export interface RouterDetail {
   procedures: ApiEndpointMeta[];
   subrouters: Map<string, ApiEndpointMeta[]>;
 }
+/**
+ * Formats an OpenAPI / JSON Schema field definition into a concise human-readable type string.
+ * Properly unwraps `anyOf` / `oneOf` (e.g. Zod `.nullable()`), `enum`, `array<T>`, and `object`.
+ */
+export declare function formatSchemaType(schema?: Record<string, any>): string;
 export declare class ApiRegistryService {
   private logger?;
   private initialDoc?;

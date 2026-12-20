@@ -9,6 +9,13 @@ export {
   type AiblClientOptions,
 } from './client';
 
+// Multipart Media Upload Helper
+export {
+  uploadMedia,
+  type MediaAssetScope,
+  type UploadMediaOptions,
+} from './upload';
+
 // Auto-generated API Contract Types (RouterInputs, RouterOutputs, granular procedure types)
 export * from './types';
 

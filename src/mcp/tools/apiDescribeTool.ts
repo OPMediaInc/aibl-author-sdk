@@ -1,7 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import type { McpServerContext } from '../types';
-import type { ApiEndpointMeta } from '../api/ApiRegistryService';
+import { formatSchemaType, type ApiEndpointMeta } from '../api/ApiRegistryService';
 
 /**
  * Formats a specific endpoint into a clean schema object for AI consumption.
@@ -9,7 +9,7 @@ import type { ApiEndpointMeta } from '../api/ApiRegistryService';
 function formatEndpointSchema(ep: ApiEndpointMeta): Record<string, unknown> {
   const queryAndPathParameters = ep.parameters.map((p) => ({
     name: p.name,
-    type: p.schema?.type || 'string',
+    type: formatSchemaType(p.schema),
     required: Boolean(p.required),
     description: p.description || '',
   }));
@@ -18,7 +18,7 @@ function formatEndpointSchema(ep: ApiEndpointMeta): Record<string, unknown> {
   for (const [propName, propSchema] of Object.entries(ep.requestBodyProperties)) {
     const isRequired = ep.requiredBodyProperties.includes(propName);
     requestBodyProperties[propName] = {
-      type: propSchema.type || (propSchema.enum ? `enum (${propSchema.enum.join('|')})` : 'any'),
+      type: formatSchemaType(propSchema),
       required: isRequired,
       description: propSchema.description || '',
       ...(propSchema.enum ? { enum: propSchema.enum } : {}),

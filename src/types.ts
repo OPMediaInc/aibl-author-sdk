@@ -865,9 +865,13 @@ export type TaxonomyDeleteTagItem = ExtractItem<TaxonomyDeleteTagOutput>;
 // ----------------------------------------------------------------------------
 // 📦 Router: media
 // ----------------------------------------------------------------------------
-export type MediaUploadAssetInput = RouterInputs["media"]["uploadAsset"];
-export type MediaUploadAssetOutput = RouterOutputs["media"]["uploadAsset"];
-export type MediaUploadAssetItem = ExtractItem<MediaUploadAssetOutput>;
+export type MediaImportFromUrlInput = RouterInputs["media"]["importFromUrl"];
+export type MediaImportFromUrlOutput = RouterOutputs["media"]["importFromUrl"];
+export type MediaImportFromUrlItem = ExtractItem<MediaImportFromUrlOutput>;
+
+export type MediaUpdateMetadataInput = RouterInputs["media"]["updateMetadata"];
+export type MediaUpdateMetadataOutput = RouterOutputs["media"]["updateMetadata"];
+export type MediaUpdateMetadataItem = ExtractItem<MediaUpdateMetadataOutput>;
 
 export type MediaUploadDiscussionAttachmentInput = RouterInputs["media"]["uploadDiscussionAttachment"];
 export type MediaUploadDiscussionAttachmentOutput = RouterOutputs["media"]["uploadDiscussionAttachment"];

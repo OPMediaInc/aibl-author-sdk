@@ -103,6 +103,31 @@ const MCP_CHEAT_SHEET_MANIFEST = [{
 	}]
 }];
 // src/mcp/api/ApiRegistryService.ts
+/**
+* Formats an OpenAPI / JSON Schema field definition into a concise human-readable type string.
+* Properly unwraps `anyOf` / `oneOf` (e.g. Zod `.nullable()`), `enum`, `array<T>`, and `object`.
+*/
+function formatSchemaType(schema) {
+	if (!schema) return "any";
+	if (Array.isArray(schema.anyOf) && schema.anyOf.length > 0) return Array.from(new Set(schema.anyOf.map((s) => formatSchemaType(s)))).join(" | ");
+	if (Array.isArray(schema.oneOf) && schema.oneOf.length > 0) return Array.from(new Set(schema.oneOf.map((s) => formatSchemaType(s)))).join(" | ");
+	if (Array.isArray(schema.enum) && schema.enum.length > 0) return `enum (${schema.enum.join(" | ")})`;
+	if (schema.const !== void 0) return JSON.stringify(schema.const);
+	if (schema.type === "array") return schema.items ? `array<${formatSchemaType(schema.items)}>` : "array";
+	if (Array.isArray(schema.type)) return schema.type.join(" | ");
+	if (typeof schema.type === "string") return schema.type;
+	if (schema.properties) return "object";
+	return "any";
+}
+function extractPrimaryType(schema) {
+	if (!schema) return void 0;
+	if (typeof schema.type === "string") return schema.type;
+	const variants = Array.isArray(schema.anyOf) ? schema.anyOf : Array.isArray(schema.oneOf) ? schema.oneOf : void 0;
+	if (variants) {
+		const nonNull = variants.find((v) => v?.type && v.type !== "null");
+		if (nonNull?.type && typeof nonNull.type === "string") return nonNull.type;
+	}
+}
 var ApiRegistryService = class {
 	logger;
 	initialDoc;
@@ -150,6 +175,7 @@ var ApiRegistryService = class {
 			if (this.routeIndex.has(key)) return this.routeIndex.get(key);
 			const opId = `${normalizedArg.toLowerCase()}-${normalizedProc.toLowerCase()}`.replace(/\./g, "-");
 			if (this.operationIdIndex.has(opId)) return this.operationIdIndex.get(opId);
+			return null;
 		}
 		const dotKey = normalizedArg.toLowerCase();
 		if (this.routeIndex.has(dotKey)) return this.routeIndex.get(dotKey);
@@ -332,7 +358,7 @@ var ApiRegistryService = class {
 			lines.push("\x1B[1mQuery & Path Parameters:\x1B[0m");
 			for (const p of endpoint.parameters) {
 				const reqStr = p.required ? "\x1B[31m[required]\x1B[0m" : "\x1B[90m[optional]\x1B[0m";
-				const typeStr = p.schema?.type || "string";
+				const typeStr = formatSchemaType(p.schema);
 				const desc = p.description ? ` - ${p.description}` : "";
 				lines.push(`  • \x1b[1m${p.name}\x1b[0m (${typeStr}) ${reqStr}${desc}`);
 			}
@@ -343,7 +369,7 @@ var ApiRegistryService = class {
 			lines.push("\x1B[1mRequest Body Fields:\x1B[0m");
 			for (const [propName, schema] of bodyProps) {
 				const reqStr = endpoint.requiredBodyProperties.includes(propName) ? "\x1B[31m[required]\x1B[0m" : "\x1B[90m[optional]\x1B[0m";
-				const typeStr = schema.type || (schema.enum ? `enum (${schema.enum.join("|")})` : "any");
+				const typeStr = formatSchemaType(schema);
 				const desc = schema.description ? ` - ${schema.description}` : "";
 				lines.push(`  • \x1b[1m${propName}\x1b[0m (${typeStr}) ${reqStr}${desc}`);
 			}
@@ -355,7 +381,7 @@ var ApiRegistryService = class {
 		if (endpoint.procedureType === "query" && bodyProps.length === 0 && endpoint.parameters.length === 0) lines.push(`  aibl api ${r} ${proc}`);
 		else {
 			const sampleField = bodyProps[0]?.[0] || endpoint.parameters[0]?.name || "id";
-			const sampleType = endpoint.parameters.find((p) => p.name === sampleField)?.schema?.type || endpoint.requestBodyProperties[sampleField]?.type;
+			const sampleType = extractPrimaryType(endpoint.parameters.find((p) => p.name === sampleField)?.schema || endpoint.requestBodyProperties[sampleField]);
 			const isTyped = sampleType === "integer" || sampleType === "number" || sampleType === "boolean";
 			const flag = isTyped ? "-F" : "-f";
 			const sampleVal = isTyped ? sampleType === "boolean" ? "true" : "1" : "<value>";
@@ -531,7 +557,7 @@ function buildMcpInstructions(apiRegistry, manifest, baseUrl, authMode = "cli") 
 function formatEndpointSchema(ep) {
 	const queryAndPathParameters = ep.parameters.map((p) => ({
 		name: p.name,
-		type: p.schema?.type || "string",
+		type: formatSchemaType(p.schema),
 		required: Boolean(p.required),
 		description: p.description || ""
 	}));
@@ -539,7 +565,7 @@ function formatEndpointSchema(ep) {
 	for (const [propName, propSchema] of Object.entries(ep.requestBodyProperties)) {
 		const isRequired = ep.requiredBodyProperties.includes(propName);
 		requestBodyProperties[propName] = {
-			type: propSchema.type || (propSchema.enum ? `enum (${propSchema.enum.join("|")})` : "any"),
+			type: formatSchemaType(propSchema),
 			required: isRequired,
 			description: propSchema.description || "",
 			...propSchema.enum ? { enum: propSchema.enum } : {}
@@ -873,6 +899,7 @@ exports.buildFullUrl = buildFullUrl;
 exports.buildMcpInstructions = buildMcpInstructions;
 exports.createAiblMcpServer = createAiblMcpServer;
 exports.enrichWithUrls = enrichWithUrls;
+exports.formatSchemaType = formatSchemaType;
 exports.registerApiCallTool = registerApiCallTool;
 exports.registerApiDescribeTool = registerApiDescribeTool;
 

@@ -1058,8 +1058,13 @@ export type AppRouter = TRPCBuiltRouter<ClientRootTypes, {
     }>;
   };
   media: {
-    uploadAsset: TRPCMutationProcedure<{
-      input: unknown;
+    importFromUrl: TRPCMutationProcedure<{
+      input: { orgSlugOrId: string; urlInput: string; coreSlugOrId?: string | null | undefined; postSlugOrId?: string | null | undefined; filename?: string | undefined; scope?: "POST" | "ORGANIZATION" | "SITE" | "DISCUSSION" | undefined; altText?: string | null | undefined; transcript?: string | null | undefined; submitForReview?: boolean | undefined; };
+      output: { id: string; createdAt: string; updatedAt: string; organizationId: string; isDeleted: boolean; filename: string; scope: "POST" | "ORGANIZATION" | "SITE" | "DISCUSSION"; requireAuth: boolean; processingStatus: "CANCELLED" | "NONE" | "PROCESSING" | "COMPLETED" | "FAILED"; processingCancelRequested: boolean; siteId?: string | null | undefined; postId?: string | null | undefined; uploaderSiteMemberId?: string | null | undefined; uploaderUserId?: string | null | undefined; uploaderOrgMemberId?: string | null | undefined; discussionId?: string | null | undefined; discussionPostId?: string | null | undefined; publishedVersionId?: string | null | undefined; currentDraftId?: string | null | undefined; firstPublishedAt?: string | null | undefined; nextScheduledDate?: string | null | undefined; url?: string | null | undefined; mimeType?: string | null | undefined; sizeBytes?: number | null | undefined; altText?: string | null | undefined; transcript?: string | null | undefined; processingProgress?: any; };
+      meta: ClientProcedureMeta;
+    }>;
+    updateMetadata: TRPCMutationProcedure<{
+      input: { assetId: string; orgSlugOrId: string; coreSlugOrId?: string | null | undefined; postSlugOrId?: string | null | undefined; filename?: string | undefined; scope?: "POST" | "ORGANIZATION" | "SITE" | "DISCUSSION" | undefined; altText?: string | null | undefined; transcript?: string | null | undefined; submitForReview?: boolean | undefined; };
       output: { id: string; createdAt: string; updatedAt: string; organizationId: string; isDeleted: boolean; filename: string; scope: "POST" | "ORGANIZATION" | "SITE" | "DISCUSSION"; requireAuth: boolean; processingStatus: "CANCELLED" | "NONE" | "PROCESSING" | "COMPLETED" | "FAILED"; processingCancelRequested: boolean; siteId?: string | null | undefined; postId?: string | null | undefined; uploaderSiteMemberId?: string | null | undefined; uploaderUserId?: string | null | undefined; uploaderOrgMemberId?: string | null | undefined; discussionId?: string | null | undefined; discussionPostId?: string | null | undefined; publishedVersionId?: string | null | undefined; currentDraftId?: string | null | undefined; firstPublishedAt?: string | null | undefined; nextScheduledDate?: string | null | undefined; url?: string | null | undefined; mimeType?: string | null | undefined; sizeBytes?: number | null | undefined; altText?: string | null | undefined; transcript?: string | null | undefined; processingProgress?: any; };
       meta: ClientProcedureMeta;
     }>;

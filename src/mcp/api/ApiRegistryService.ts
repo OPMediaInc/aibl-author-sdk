@@ -41,6 +41,65 @@ export interface RouterDetail {
   subrouters: Map<string, ApiEndpointMeta[]>;
 }
 
+/**
+ * Formats an OpenAPI / JSON Schema field definition into a concise human-readable type string.
+ * Properly unwraps `anyOf` / `oneOf` (e.g. Zod `.nullable()`), `enum`, `array<T>`, and `object`.
+ */
+export function formatSchemaType(schema?: Record<string, any>): string {
+  if (!schema) {
+    return 'any';
+  }
+
+  if (Array.isArray(schema.anyOf) && schema.anyOf.length > 0) {
+    const parts = Array.from(new Set(schema.anyOf.map((s: Record<string, any>) => formatSchemaType(s))));
+    return parts.join(' | ');
+  }
+
+  if (Array.isArray(schema.oneOf) && schema.oneOf.length > 0) {
+    const parts = Array.from(new Set(schema.oneOf.map((s: Record<string, any>) => formatSchemaType(s))));
+    return parts.join(' | ');
+  }
+
+  if (Array.isArray(schema.enum) && schema.enum.length > 0) {
+    return `enum (${schema.enum.join(' | ')})`;
+  }
+
+  if (schema.const !== undefined) {
+    return JSON.stringify(schema.const);
+  }
+
+  if (schema.type === 'array') {
+    return schema.items ? `array<${formatSchemaType(schema.items)}>` : 'array';
+  }
+
+  if (Array.isArray(schema.type)) {
+    return schema.type.join(' | ');
+  }
+
+  if (typeof schema.type === 'string') {
+    return schema.type;
+  }
+
+  if (schema.properties) {
+    return 'object';
+  }
+
+  return 'any';
+}
+
+function extractPrimaryType(schema?: Record<string, any>): string | undefined {
+  if (!schema) return undefined;
+  if (typeof schema.type === 'string') return schema.type;
+  const variants = Array.isArray(schema.anyOf) ? schema.anyOf : Array.isArray(schema.oneOf) ? schema.oneOf : undefined;
+  if (variants) {
+    const nonNull = variants.find((v: Record<string, any>) => v?.type && v.type !== 'null');
+    if (nonNull?.type && typeof nonNull.type === 'string') {
+      return nonNull.type;
+    }
+  }
+  return undefined;
+}
+
 export class ApiRegistryService {
   private endpoints: ApiEndpointMeta[] = [];
   private routeIndex = new Map<string, ApiEndpointMeta>();
@@ -94,6 +153,9 @@ export class ApiRegistryService {
       // Try kebab-case or joined operation id
       const opId = `${normalizedArg.toLowerCase()}-${normalizedProc.toLowerCase()}`.replace(/\./g, '-');
       if (this.operationIdIndex.has(opId)) return this.operationIdIndex.get(opId)!;
+
+      // Do not fall back to matching only the router segment as a REST path when a specific procedure was requested
+      return null;
     }
 
     // 2. If single argument with dot notation (e.g. "iam.me" or "agent.install.list")
@@ -353,7 +415,7 @@ export class ApiRegistryService {
       lines.push('\x1b[1mQuery & Path Parameters:\x1b[0m');
       for (const p of endpoint.parameters) {
         const reqStr = p.required ? '\x1b[31m[required]\x1b[0m' : '\x1b[90m[optional]\x1b[0m';
-        const typeStr = p.schema?.type || 'string';
+        const typeStr = formatSchemaType(p.schema);
         const desc = p.description ? ` - ${p.description}` : '';
         lines.push(`  • \x1b[1m${p.name}\x1b[0m (${typeStr}) ${reqStr}${desc}`);
       }
@@ -366,7 +428,7 @@ export class ApiRegistryService {
       for (const [propName, schema] of bodyProps) {
         const isRequired = endpoint.requiredBodyProperties.includes(propName);
         const reqStr = isRequired ? '\x1b[31m[required]\x1b[0m' : '\x1b[90m[optional]\x1b[0m';
-        const typeStr = schema.type || (schema.enum ? `enum (${schema.enum.join('|')})` : 'any');
+        const typeStr = formatSchemaType(schema);
         const desc = schema.description ? ` - ${schema.description}` : '';
         lines.push(`  • \x1b[1m${propName}\x1b[0m (${typeStr}) ${reqStr}${desc}`);
       }
@@ -381,7 +443,9 @@ export class ApiRegistryService {
       lines.push(`  aibl api ${r} ${proc}`);
     } else {
       const sampleField = bodyProps[0]?.[0] || endpoint.parameters[0]?.name || 'id';
-      const sampleType = endpoint.parameters.find((p) => p.name === sampleField)?.schema?.type || endpoint.requestBodyProperties[sampleField]?.type;
+      const sampleType = extractPrimaryType(
+        endpoint.parameters.find((p) => p.name === sampleField)?.schema || endpoint.requestBodyProperties[sampleField]
+      );
       const isTyped = sampleType === 'integer' || sampleType === 'number' || sampleType === 'boolean';
       const flag = isTyped ? '-F' : '-f';
       const sampleVal = isTyped ? (sampleType === 'boolean' ? 'true' : '1') : '<value>';
